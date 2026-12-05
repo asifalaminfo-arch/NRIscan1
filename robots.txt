@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://darling-unicorn-67a079.netlify.app/sitemap.xml

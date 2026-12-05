@@ -1,0 +1,3110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="-ZEWd0AmFjHuZzTI7PlYvq-A7nrwQ3OEYK4psBppMD0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="description" content="NRIscan — Fast, free Document to PDF Scanner with perspective crop, Magic Color filter, signature pad, PDF password lock, PDF merge, and Expat finance tools." />
+  <meta name="keywords" content="NRIscan, PDF Scanner, Document Scanner, Scan to PDF, Merge PDF, Password Protect PDF, NRI Finance Tracker" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="NRIscan — PDF Scanner & Expat Utility" />
+  <meta property="og:description" content="Scan documents to crisp PDFs, crop & sign pages, lock with password, and merge PDFs right in your browser." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <title>NRIscan — PDF Scanner &amp; Expat Tracker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .tab-btn[aria-selected="false"] {
+      color: #475569;
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAqTElEQVR42rWd+ZMl2VXfP+fm8urV1ut0z9KzMZIGJCQBgVmCwFgII2QMsg2EfzCEA/8DhKUREP4nvIaDcPgHHOEfHMaYYDOLWBTGgc0ixK4hhGZGPUu3equ96r3MvOf4h3sz82a+fNXdY9yKUvdUvVcv89yzfs/3nJRv+o7vN97tHwPj0d9uNvVaIf22iI1+f/uP0SeJQfoddfG/pH+z+PDf1n52/JnoI1ysgAkmOvyc5NpkUiQSPst04mcuubHw8/xdyLy7//834Q8Fn36/+xQBwVC1c64EMMdQHK3ww7/NZPRzmRZq8vvMJB6UrRHz8PPCq9w5wpdWEED/8/zxtV4AfXTR28Qx2frbD4ciSNTSaaPRXpAm/c2NhW9T1mJM6+5Y+H698G2kWCLhlaaTF9xqvpkfXqk87gEY52vOI7mcR/gQMQwNwhjrbXf3EpVhdEnt4XQyl+jWJOqpnHO9WRCgNGvvR1rr7bQoCl9tQja9cpjpivAfzwJSf/woimS21mvY2jdG7bVgzumBixAOJYg0upX0nsN7pbWa1u2Ihd8VAsV6BTIXNHhNfOiFn9h/68l0zXs64ftJ4T/GAUy4EXkXgbmNgWYTh+DpbdsN3iStRWDRz8rgd4oZJh4RSbyAINJ/qJ0jfFMXD1DX+kWJB9/LQ6KV6XRi0fl8XSN8w/SRDsB4HE/ySIFZOsMNByYatdMN1SN5neDWeEADZ1HzJUpfhtkU67Me0yz8/Fzhy+oNmID5NVovkxZnSYIWsih7+AEEbbP/fz5fbFr43Q1ItAibjsgxwJq25rUqLlujBaYuCl7Xe8SB1tNrPn5NsJUkzbQVre9jU/hHfq4eP6I87TGDc3dV0ruVVeFbdPwuWqFNiDVmSirD/J/U79t64ePPiQmsJJrWxqUVtyPJlw5/PkrQ+o8TmM6CHs/l8G6EH7OVkOlIdzFtVgEWXYgLN25piSUxE9LEf7eamjhAsfi7LSnywMxB5/PHNYF0MWps1SYufuR5Of7Qmmyt8NufyfAAVrTMzgm6lrxepiq1KJTWLaMxOwkBNaRxEtO3RBBiXapp5vtDSXN60fj5rvfDYgNdHTgiGRWg4pNsiy7wS5tUSjwIkUTHzk8zxwXWUPg2En6v5PnDCqPHEn530Yb3hlePYDgnuMyRZw5xgnPjYCudMsrAm0ii3VG4zhAb1gCGJZCBDMKDxf+Fa46wBK31Wa8gJqh6VDV8ecWrx0xwImQuXFyvpI8mfDOGhZskocwgPzdrkXPSTJl+cV3XiBO2t7bYvbDDfL5JWZRkeU4m4QBEHCLhsKT7Xvhy8ecu/gyR+Nre18rIXQ7uoVOO4LpaF2YaX2uGmaIWXZtFe1TF1FANgm+amuVywcnJCYcHh5ycnKBmFFke8J4+jZrOdNraIa0bU/duwQPkj+O+p4OtIAheG1SVK1cvc+3adTY2NvCqNHWDb5SmroJmpRe7Jn7YZGzpfbWlkIDIOfiOdOGFiatecZ3dYQvOZcw3dtjZvsBTT95gsTzj9u1b3L13DyeOLMsx9QPcqq+0bVXzB8Lvgcf80YUfQK3WxaTRv6ortrY2ef7559jYmHN6tuTg4IgIk/Q322q9dfcbqtrE3z5O4Lc01jxOLZPIfuhKrfte03gaYLkIN1GWJS88/1U8ce0aX37jNU6OTymKoi07euFHfy+DZHrVx0sH3z3K/ap1tmU29E1VteTKlcu8730vAxn7+4fUVZW4k1VNs4mYbdElDL7UUFPMdPh9Rq9RnX6/afez1lVICxC2LmiUnnRoT3R7kgmSCVVTc3R8TJHP+ODXfognrl1jWS17xGQQbPv8fwq2TBzYQywgwdFt5IpEhLqquH79Gk8/c4Ojo2PMjCzLRtnUGIW09ThS689T12IhUZKHxaWxzY9+1v86e4iVRJG1Kaz0UVOcY7lYUi9rXnrxPTgnvHP7FrNyFpV0KOJxVikrrlXWH0CrHLbqKBGgrpZcuXKFZ55+hsODwy6QmiliEuqs7nZthKnYZK5rrf+UtApPgt0gC+mjXoeSjqxTIszRujpJw+cw9e+z3S6rkq7WSyEEQVBT9vb3ef65F2kaz917dymzAjMFmagUjBVYxMSttwCbrPp7c228MpvNeObGDY6Oj6N2WYcYtlqsMdA4jBwjd0YmluA70ltGvHlvQoNQG/gumEkKgQ1lJ+M+mA38nBMjE6F0SuGMDMONpY+hJiigJngVKjO8GNpdpYw/mMOjY154/kWOT45YLpZkLltjYYO8qRM+OgrC0QKTl+qoxG+LGc+zz73IclnjveLEdY0XSzTPYczEmDkl14ZcldIZZdRKNzJ/RViYYyk5Z67gtAYfdXfsZgeF82TTKFxDYcZWbmxaxdzXzHMjF3Cx4BAJRZtIwHEWXjj0wikZSxUWajQmHSbW5vEioOqpqppnbzzHq3/1Ks4N+xd9ME5qhw6nCwqbr9d6m8RS6qbh0sULbG5ucnh4jMuyYHp9AhaRGM+mU+Z4NrXmpYvG+y4r1+aerVyRDMRlkDnIgMzhMyG7uMObJ5v8zG/cAZdTIag5RCaTzC77kGF+F/9SZmJckJof+r4bPHXRoycNmRg0FdLU4D1iRiYOU+Gkctx8p+LVtxa8fppx6ApOaljieywIUDVEhMViwdbmDpcuXmT/cJ8iLxJnYQOIXVtBx+ZN1xGbFr5NBkgz5fITV1kslogbAlNt4HGibDnPplU8u9XwsReVD++ekhcNQf0AJ5A7yDMo4t+zAs0qvvTHt/jQlrFwM+oO5LIB5BXwor4elbQ2lfC3EyhFmTWnzP56jxd/8JsCjHF2CrXCUsPfjYJWYA00npevZ3z9Bzb59d+v+bO3l2RFyUElLM0HfKqFKGIlXTcN168/xf7BfhRuD6u07lVbNFcZQCf5UPjnt7nUezbmJbNyg7PT0xh0baCSDmUunrlWvO9CzY98wHNV9sFlvHmU8fZezfFSg8+NSLM4By5Di4K3bu/z1h7o5g5n5vAmnY5bVzWMM7LUoycNfVMKEbbdFnf//Iib+5/j6pMzWJwhpmSmlKLkoghGUQpPPLnFlUslV2f7fP/Hn6b49UM+f/MMK+fsVUITAtXACuuqYj7fZGO2QbWsyLKsk+XALeuwWhYsHMAkarVyl+C14dLWJbxXvGrAdFrxxPQqR5lbwzPzmn/ygZqr2SH7Nuczf3rIF29VVOpopEBTf4gCnsYafDGjLuYsFo5G3MDs04J3AHTaOgzZ4cTYR9l0u9z+0hH5F/YoRMkwMoGMpjuADGOnuM/LL+/wdd/2HNv+Pt/9sR2O/usp1VHDCRm1CjqCzk1DPbKztcWd09OYikuPIVqspSZ6Aw+tA1p0MliKMp/P0cYHLWhzVRfLeDNmzrPhF3z0ReNaecRBM+Nnfm+fN+5DM7/IUgq8ZJikphx/HQ6Po1GhwaET8IIlp9D9dKVpZEk4ECqE0yYnY4d8thUyoWghYj5+qlCIMbeGe39yxL291/jOT7zAhauej3zrNl/5tVP23AZL71iOmz4OvG+YzzeTYnHcgBnhj/E/8qG/l1Xht1ldtJ+yKFEf+6+tOAw0mnNhDc/ueD58ZYmVOb/zV0tevy/U2xc58AWVOrw4iFmHJSwDQzDp00EbCFpWsSGT1cu2zmC7/kjQECWjQGJV58yQWB272HnIRJmJUm+W/Pkb93ni927xLT/6zTz73ge8+DnjzXdqcilY+phYdm0AxTeeopz1chHWCz/5/3xC5Xs2gaVZbIj6ThxebQBitAeRi+J8zYuXla1t5e6x8IU3a/zmLvu+4MxyGrKuFyAiiMuo6yagk10Jn+bcEqEDSVPwFc6Q9O1g8jyP6Gfa5M86wYh5JAbU9tc5C4fQoGgNbusCb35xjw/fOWHzxiWevnHGxs1TMpeFYgwIQSzIyZuR5wUiLhajLgHpEtsdua98NbmzieaMdVUsDrTxnU9r/a7EAFzScG0XmDtu3TaO6ozFrGTRZNRtbzfSaNQri8Uply5fIsvjwdpqkjkuCsXGHUyJph9+58nJCbPZBqaWgKX9Abe/0JKwYbEYMwRHRiUlx1XG0V3P5gsl154s2XGH3IvR1NLyOAbYLM8RF/29pPGoJxaMZZ0/UnM92nWL2WvEVgb+2DRWvMrWhkABZw2o5FQmoZgRuveZGcvlgh/9Zz/Md37k75AX2SCb76mPKSazBqVthYChXvl3//4/8pu//TtcvXIJbZsl1rbUNVi09g7QBnbcVuLCkhx/dgYbJdeuzbg4E1xlSU1Owj3qBa4WYwxjn78KweQP6wdbF0dixRt93gpRNvJzcgzJQ45v8WZ9q/GmOCcgGcdHB3zkO/82P/gD/5C/qT+GUVU1n37lxzCMz372f3H58kV80zMYWvJENnLSLYzSdnW9CVubM+T4FvAyG0/c4OLsLWQZLUCHuHZon2Yd2iqJdcg6LmqaBa2nlCTYivQ0uzFhw8wgM8QslPVZKLh0hHipGs4F7X/uuWe7FmDInR+nObTKlGgaz9HxMZub2/yLn3yF3Am//pnf4onLl/GqHd4kXb1uCZEsVhqxeg11Yk6zbMDvYqUhhcO8xzRDzfcuxZLcuNN0Hfb9V1QlwBb5w4UfSEvahqwBFmO9SxXrzMWEYAHO99h7W5iooXiapqGq6oCfRPfW/v1I5C9bbeJ49ZiGzKapaz79yidRb3zmM7/J1SeuYBrSTUt+R8qctlg9E3sMWQ6Xn7sKs2tk2VEf2G3IW5W2R9EdakLraT3UAKbri0o3LfzIPBCNqajryaciHZDU9Vjb3mx0MxZxgLZ7prFx0t6oquJ9K6xxQ/98tp1hSQIwBE68Ko1X8jzDDJqm4Sd+8lP83Y99lDt37+Ji/DIzvIbr6iWliGmsSYxGFayhvP4yZC/glltoU3XZVlsXmSpqiqqh6KD4msLT2lRb1hKzRoMPFto6/fnGhrZMZE+G4VVD4RZzfbO2Y+XC91v4V/WR5wu64Gw2ba0xZfaNxzcNWeawIgttxabhJ3/iFXLn+JVf+TWuXLmMeu1dQ0JDb2kzKh6vAA3Z/DpmDflGxk6ZBSBPDFWPJGh6KvRJXnKbRIgkfaNxXpQK31KupaVoWzh5tOP3WGQWqBpeQtCVMmNZG40lgdw8mO8F+ajMu5hZrAi/c7mCqtA0DY33ZE7IMiHPg35Vdc2nf/yTfPzjH+Mrd+51Uyzd/1KcJmY4inB82lDv74Oc4XY3ePrpy5Q0PXxuAWQzS10aCY1SGBbqstK0c9MIqAXGta5+vyNVReuwiHMEE4SFF8pLF9i7Y3z+83fQouwANdPEHZmthbz7T42vnxp86NJZiV9G3TR4HxIEJ0KWQZ6HzGS5rHjllU/yvd/7Pdy9eyek0+11q6Lq8epRUzxGo8atesbNX/gN5P4xXHyGcnODTD2oRhqLdjhQe2995mg9ILcyoZMWYrIKPZu51lt3EzGkv9wMVekivRmIM2oPy6zkz//imGr5NnvNjAUuWoENXIjZKu1u7NlNbS2ttLuW+Br1nqb2fW9CXMgznEKWUXvPsqr48R9/hTxz/Pwv/CJXLl8JsEp7FS6GRoWqMe75gj+7ecCNP/15iq/6OCol3jeYFZFhRzcdE1CNITc6pd4MapokLR1WwgO3o2tR0gGfJ6Fl1AqnLudPXt3nuRcyfDlnuRigt0njfXgY6YHYBI1jYCsqQ96mWZfO1nWzEtjFGbk5GvMslwte+fSncM7xs//tv3P58uWY/cSZNResolI4bYxbusHZ27fY+9LP0ywLlhbd4SDQSk8EszFUrqyU3YnsXNrztqmRn6TYkIHtD9sHZtCocVrDMi/RPOA+XjLUVjXepigO7etsohNtkQVtMrKgyG5TQ7KM/cMjDg+PIi3GkWUZZVGwsVEyn88pipK6qvnUpz7JJz7xCQ4ODmJ1H5lx3tCYCXmFY3Xcu3lIDfzR6w84ajK89nGQhPJCQoU0O48fL52bysdcH2kZAQNa0VDabYXLCEsJTXRHYwFKbsy64Gk6JFONtdomh9tGE47CaOjPeiqOQJ5lbMzn/NEf/wXXrl1hvjFD275FTHuyLAcznDj++Sd/jMXilN/+rc+ys7PT84SijnmDo0ppvPD67ZrfffOMMyup1RKeqY0o6sOkc6S9HW7VuyCTkcZJgucOufqGcXq6oGk8ZVF0uHeHpaT4kBCDUs+UkFWxtw1WcG41CKfCX5m2tI6zJAQSWFkU7Gxv09QNt27foWkanHMURcFsVjKbzdiYzZhvbCC5o5wVvPTSS/zyL/0Ptre3e1aHhbGExozjCoo8552vnHB3IbgcGm89Wiwh3jR1xeniOKF2tTMKKVxhK/T2fHLuQSzBwNpxnOhm6orj4xPmmzPKogyFiVpPPkW6zMWS4Nu6dY2cTkt7oUlP0dJYtHZewQZWG6ByR1kW7GxukjvHhd2g0XmeUxYFZVlSFAV5nuOcQ83InHByeop67atcF+6/K64MlpXn7QdLagqct1gHhUxL1VgsTzk7O2X3woUJukbqMm0iC5rgXCZksC5gdrrtwJxytlxQLSuKoqQsip7/aYaPaWOoLF2cEnQDV7MSeGUYYKe1fvVAuuENCe5lPt8gLwq89x0VPs9ysiwbVtqaMDlMB747DP21A+LG8dLzlZMGrwFuBkG9sqxrlssqvp9kFmIcnNfXOPnYT3XUklHTo2uIxCjuzGGqLP2Cqq4oi5yNIg84o4UJl9DyUxyuiyQuVtEO34VipZ2Rk/WQ+Fjwo0xJRMicQ4qCLC8GeJGIrAUcBUNEA0xtGoK3GS7i/mrKaeU5a8L1N96zqDxVtURVY5YV0AIhIR4PhlPWT7vk436eoXFCZaJBH12H09jgcAE8U5SqrvB1ReZysnlDgVJEekpmhMCFYi6kfCfOk7eDbtbz/lf4/p3gI8on05M8FmmUEinm6VyvnTP9k6NsS8O2azoirQiUApvOKMVo6iaAh4sztPFU8f7FSU9eHgyUtGOsgw7Has1jmrggNabx0+HuhuBdDHHDclrMyB2IVrjmjJksuSieLCtYSIbGFmS0YJqiZp7poOFjKy0LG4z3TNUH3UusZ7+ajVDiMUk2CYabuXGtrHly5rv55TDVrsycZzdrmLkGaoNmThYLPE1cjggpFjpYMDIc+ZFBlS/9iJJ2RCGTNcxSSVp5MhhN6yrAXIxZFmiAm3rGk2Jsak7jw4jPLMvInFADs/KIi5lnirOcCnqd/+xdY4LSJpX6eVMmbabmgUt5w3uLY667QzICSrpUpfaezCm7ubGlji0x5tmMOr0uk15hVQYk5HCIskIA7rru/bYUY3Wedd1QxIBBH7UtfFCGUYhSWsNX38h55qVNyitgWYnLS1xRkOUOyXLUbXHr9iUuPb2zMpxhZudPzwy4t2NW3jknNka1BGoPTz1zke/5ex/kqScuIP4Y31Qdqmp1g1ZLnr2S8f5j4Qt/2WAuD8SE7rPa9o6P9VGfyqekjY7YMLqvXNo3yZoZsSRltEEhrMkOHksmc43LpXLFecq5IjlIYWRFDVmG5BnmHLKxQLJmQuvXwLk2nlpKCkNb456SkkYHsSQSVQy2s5qdjROe3s7J/Bna1Gjjw1et+GXNjnh28rKv4bu0OrorWe2fp15f42HJxPxCbnaO5idjr8b0fFiX34uFRobLuH3njKMvHXPrBJZ1SEkLMQoHRQZeHG/dusOVZ74vHJ9qoHNMYUA2GCzvXWUi+DVzGR062aO6yTi1GpLD4u4e+//7c9i1q2Sq1AoLTwAQJSPPhWe2jdtf2abiEl6DQG3Qxk/p60OelZFC+iNGnQn5OuGbpVF9hGHYqq9Vg8YE741jyzmWnD0yTiLJKhMoJJy4meO+bbIt2ajWGPnqwXlI7M7ZYNpfRgZhg5ksm9xslSLtC3PcsU1MNxFTagsxSiNhq1DjonhO1XHaCE7aA7B+vLaP9qtTPF1tJSvTAqu7IlbGkXQFMO77nrKicXUE9LxlqDkOa+GkyWg0jJ0WDeQuSOSwdlR+QD09t+FO0vwY5xVmIQZaQu5yKTNc+rUZNgrilReOasesyVFvkSwd/HUmRuGUs8ZYqKP2YbZAu5ivcWEUQyQ0acyI2GBMysRFQ55YWdYv5hgOFKS+syvZR3avLeAmge3ssoxa4cw7astxIeCQR1bdcROIrpMw9UQDYJ1yWXcwljJkBjWAjmoZabMUC67mpBHmjcNrCMyhgWRkTtkAKhUqbemSyS4K66l6bXq+mrVIQolxMWOcGNIzlQGzIe21Tk0MWMowM8MhOAnYSZk7ssxRqbLQoOlOhFyEXBRUOPMS+65tM9/WZD0ymVZqioS2MwI2dDMmDPirHV/H+lmCxuDEO+aNQ+M0TKPh/YU5BKUxR5PUjKp9D1NaENH6WeCVUYvRSrM088tD58kNCeySxjtLhg1sRDMZzQwJZKZc2MpxRcbSKwsvLDUglrlImJYXOPWOOsH2V3n/spqKtv43YR/LEDvs0sBuuYwN2dK9S5LObZ42wkkjIY6phACMUFgg4yxVUXMTrlFiFaxJVjhCoKW9yr6rKEnNkgfNV8bjo2LTptQxf5WVYbgig7zxXLy0jbozGm1YqrHwkQHgoIgXsGjoLGDVDa4WU1ONeTfW+HQ7lrUp49S4XMjY+gOAuQ/DeU0yf9GY4Ajup0m74bK6wGPtzHHb0u2mdxKGhxp5RzIfVHLDPLrPSmzMzOpelwuUeJ69ILz3orE8rRFxVF5YNIELk6nQRNbZWRN6xcOLXS3AjNS0bSB4m1rEZzpYNzOOF0N6FDQ+WMBmdImNRcWI1lbGQF35yJqzhBg0SETHxZQMW5LJzIxqP1Gaj9iwK+3ASBRLskQXDCZRPzEoHWxLw/d8+EmuXRCkEjKn1D7k1SZCLtAQUrlTH0azWq0Xm9J66/qvYsMVTANyrNmadTL9IlUbnVMbqBsVTptwCGrWWQEoOGFDwMcJArF2U0vCCkwommmvOB0OH8QuHVpxPp4oWWEeDDHVzv/LSlGhXNt0vPzMFbgiXJrvMXv9NrWV1JFD08SugAic+cCYTs1RupTa4i6rJKVsU1EZRYuOKrg6XzKgh4hMQiuNhUztLMYAb2GPliNsMlETRJXcN8xcoFWauU4CMki3bLCtJaWV9UpgPVm3BSfXDZ60v7TDZ6YKpi4KCtYovlrwxLd/N9mzL3Ilq3HEwWcvLDyceePMhwHFZkQCaPNp3/bWrM/nQ7Utw70MquHLhoCX2gjcnWr+txaAcBazstNGOPOOyjsaDQOC1aJhNiv5ug8+xZyaXGwFiBy652n8ygZkUdednBvvurExciXtPuee+ZVuP+luGFAcVIfkl54h//p/xI0XLnEh86gF4S88YcbKC0t1XbCzDs4KpKiB1repX5sntYK3fuFS2kTXNETJ2kWV3fu8wtL317foplcF88buhuPrv+v9vP/lq8y0JnOWzD72xLA2g7Qp9NUmk/h4nxMzTAm0mHinHuswabfb9mmoGZyZ4+DOATx4Ey5vc/07vpWLrqJSWHpjGW+uUmGhgcbSQwMTFWw3UpFsIkwXJLWCJ9l8tpZrx3CeKf6pjWiREq6v6bGgZlnzzd9wnQu7nur+AzbzMEkpCYXR2iuQlA2XVvQ9fhCaKG6IhjLSkrYnOqjzx8wL6ZlgPTXcODPhrXf28AdLsqe20WIrBjpjqdL5PBFYhJnovqk+kpoO0rBp01bkXa5HTrIgNRaNUXnBm3RVcBFXLeTeY4enlKaU4nHSJwESGzcDRFdGLVUZn7mN0NCRuciURaRJlEZ1k+FJqkHtlcZlaHlMJg+oDr/MfpVR+2DSGnumzsHCW+eCokF1QrchW+yRUsoRHW19B0f6z3OxN79oggvySsd48hKUqllWyFlN1jQUksDRSR7eDub1Mx/9SNfwsmzNhIyNeqiDdrCMTEpXOe9dB8hAM7R6ANUX2XvtFg9OA7ZSq3RNDPFQezdgyKSFFGtWwNMnGtP+RhLylpDAEz1LWUa0JDWhVmPRaPzdobnkRVh6aGqFRRVGJeg9oAwohtLvpdMJus0ET6u1kBwbopE26CKsLsQb+qEUkgDnhOVSObvzDrOdexztLzmpwnRN7UPGITE/rg1clmOmNKEiXNm7OURCz/Htw71KK4jkgCLeZnSR/p3lOZVCbRITqnByjWogogfTBi+9gEfogKaxqV2v46ZnHMa7tXNG7AFWaKHSUXW6XNb6TeatB2/nDx4sPKdn+1zc92Q+3Ewdiy7fcuQdSF7y6quvIuLYmM26gzGyyULKrVljMbGn6eE/izO9mXP85auvYllJo/30DALeRbKBAlWDVi5aqXXtUBs0reNahUGrJq7CGXAD7RxiVjrxEdPPFnm2wXCGJWYY7FqByhu3F/Dgjfs8/fw1dGsba+4FoqsFqp9ErZpv7/Krv/YZnv2X/5Yf/KEfCNqFTPHEJpcVrA+rNrHUQ1bIUk6En/qp/8Iv//KvsLt7kdr3ixF80k1zqlCBb8LMgCW1hgy21FrCVZURD2JdR3F0AGEAOuVzSteZCv/URPNb7bJuoGPZGIcCx/cquH2Cmxex3RhnqXBx0ZHi1SjLOf/mX/1r/tNP/zTihKbxsMKi1kl3Omz7rTKq6Y7BuiVUbVGWZQ7vlb29PS5cuBiAOW35rxKm6M0oMmO3dFB5jhZKZUYjqwG131Ma5DPsfp2vNPmA8y/Dyx90dhLMvt2H0GbCxBJ+6eEYuPOghqNTnpx5djcyyqUnlwA/+4RElRU5l65cYbE4o2maATXdUgqJTE56DmPUmDWXpoIr4KGQZRmXrzzRjufF+3Q4PEVcNHV5Ljy7AVTGWweeylwYOD+XvRfHdOH8ZZrRo+Rte9GSKCxd/i8DgpGphVXNImHeq42bcXdApbDMcv70tRM+8r6cqxeED713my//0TG7ZY5WyiKuexFxEdVWZrMNynLU/GnXAUjLVZUeXpZ08mTaM9kIrZTR4cQh0W4/ZZjZ9cxEuZjDzC/5hhtbXLEFB8sZf33nlEYyGs/I90eqpsu6foGTlaRnDdOgnRMeZ0td2z8BVCwwhr1vcE7wTR9SJD74plbPaZbzF7dP+P3Xaj76UsNH3r/JO/ueP3jtBLI5C8moLSGtm4Qx2G7wLaSFvksj+sA0sDsbYjK2YhmJBVkIj1nWs/j6RYPSDWYXomyKcqFZ8A03Sj52XZDK83/2lZv7DRWzvo062tDiXIb6wKheO3NuQ2s1gXylF5XyQLqtGP1W7bquKWYzqmoZeJhIMg8QOksbruCXPrfP19y4ytPNMT/8jTvsFsYfvn7KvuYszMWGSLpuLLARGic0RUal0kMU486YTfh/SYsgGeg5wMxB7j2Fhe2JLX6VgGIUeC4Vyre9Z5N/8HzJhZMDvpzt8ItfOOCIkjOVyGa1FWvLnKOuK9atJBhnE91DfGxc5aRVig2bJSHPXzDf3IyCHz4kobGA85xIzhtHNf/5d/b5px+9yvXlAT/yNRnf/vwuf/1AuX8WGRQRmnZxu26TCW/ca3j99hLmJWdNXBGWSFiQSZUfUt/7bSZZpEvKsualZ0rec3UD18TpSOt7qTnGpRm8b1d4jyzgbME7s4v8h8/v88ap40Azlj6mmiPcRIA8Lzg9PUHi5sThsN4otiXPLcgnhZ+U7V0Qjn6uWi4x9eR5jvd+JQupTDjyAtmM3//ygr2ffYe//y1X+FuXlRfkjBe2Je6RiLBsu1Ykc2F53+4lfu5/PuAv31hwJlkH2EmSca1OIg65QppMZDox5ub56vdu8o+/aRe3f0wwNUsw/JhFNB4az9Jy/uBsg5/74z2+eCjsacGRz1gmC2lTAWV5Dhh1XcV/T/t761jb6ZTkoI0/XLuSFljQ7oEWjo6P2NzeoT4+CdtPkvd7M84sTKBotkF1UPHOr97hs0+VfPDpGTe2Ybt03V5pi3t8zBkqRnZqzG5c53f/8C0eNBnLdo+ppE/ek4mKOVmLHOOJEyidctk5vuXbnuC1vYrmbl9gScrK8HBSZ7x5Cn9yb8kX7h2z7wv2teCwcSytXbHWx5WWYTff3OD09HiwQHPMd1r3KB752m/8iI1JWIPHDErLBfLdjod6ueSJ60+yXFY0TdPthLBkm56YUaBsuIatTJlrzZyGrVzZyIQWmG2DoQcqcxzXjn3NOKDksBKqbsWBrDDQup0Llq40G97lTIwLhXKRiosufH6OJ+tiRRBbY8JSjaMGTi3jjIIT7zjVLFwD0WpHQswyx8bGjHv37nQbs5xzgycdnEd6zqemNwbCH/08TIQ4Dvb3uHL1GgcHB6wuRgvwxVId3ucsVSmdo3QzCq9kAZVLDqDH5msVluZYqmCRi29tgSSx4+IYTGmGHEBHS1z7lPO0NrzLOVZH3mjsavVWq3Frr7e4qEnDtddx2tPaDtbKcLmytbXF3oN7ncAlRWQHzxRYewC6QglJZSkrTzEV8qJgsVhweLDH9s4uhwcHOJetOgQxahMaC10w58GRDdlhkiSYbZcxth819fgRIQ0UsBEXM+H8d8+fial0LWED48IrjgyRbLDoddDGbBtAJn0/QmTIi+82vnh2d3c5OT5ksVxQFmUPu6VkrJVFiMOhl/x84Q8/OIz/Kx6hKEoODvYREXZ3L3B0dNSTjtp9/4MMRZK2Yh9Uh7tALBkEia0+R9h0iCbPCLPVdb8pF1/T5zy2HbXh0JuM+shDysT6Z6e1mdbu7g7Ls2MOD/Ypytkw53EyoqyPWYo2nBGzcX46QEhtgMV0bVgHRTljb28PVeXChYscHx/T1FUXrLExwzHiMx2dIJ1JTj+zHQhMMzLH2sWykvRfdYzFx0kVkdVJn5S5IDJRMw1rD1WlKGdsbW1yfLTH4cFhWFVJ/wwceZSnyCXVfD4WfjdmNvWYvoThITicM8rZjIPDA5bLBZcuXUbLkuVyQdM0nUW0u3JsgOpLMus7bHKvBFMZ76owVrfk9oDaGMibKuJs9HyxIBE/eg5MzwjJspztzU2cE+7f/wrVchmE79yg79hhsZaAga0c0mLMJnrCYlMTW6lpSEdBEQUnGThPWZYsq4pbt95he3ub7Z3dOD1eUzceVZ8AVzo5x9X3SnRI+ZDxwPa68VVbA5CtdGjWOBffdQXFWZfN5Fke9g6ZcXxyxPHxIeIy8mLWIQEiDskEVWVzPqeq6q6vgHHudeWTwh+3A9sF2jIyFQeiLrqjElPl+OSY45NjZuUGs9mMoigpijJe6ARGOIZuz6N4m63CvJbOqyXO3cbvH+4KnXqkygDAMwsrcKoFJ0dLllWFmpLlZahhIGyRjHPCGvlJH/7QB7h5821uvvkWGxsbK7Fj5QBkMJE4sTtozENokUlpSbmuX3yaCaWEBRlVteTs7CwMbEv/MB+hfzibDFLdVezESB+gnI4oWdfgFZPRnvKY4LYIbyQaGKydXknWVHVuJ6UQZi7D5RmZ5IFkTP+Ms3ZdweZ8zoc/9AEuXbzIhZ1dyqLg5ltvr8QWGSld3hY3NvUc9PHzV5OAFcxV+4hshlPDHN2qmNzSh6gl+yPWPJ9gagi742SbJhW5rXbKJBkiMX0YGj94oM6QUxuEm2fSPVesq39S8NHJ4BFcVVVz8+bbXNjZ5d79B9y9f78X/miHtAxZEQ8Tvo6sdfBQ76FbcYC5uPImYTS7dmGHm3AKw7RgsFfKhrCyyCrAuBq1jEE2O9kT7ndjW/rUDUvotjFTSy128MwyGX7f1Lh58y3KouDuvfvhkVdFMZmtpQ8nzaeFnwStNIUerI5psxDXSavNuFvcpsV5UBuSljpls/Xp2ng6Xsa8zh7UMktArqS2kOQJFiu8IekPTiaeFDUU8rDQkIn4JU7Y2Jh1bqcsC2zNYvr0k/J1hcZq0yGxiLZ6HTw6vNWs4YSHaMRsxCauxSafltIXg9bl8DaonFM5WTc113fOYKUrnsaQgbaP/7gukAsTpcc5Pt1G0y/Dcxux+IxxJbyWxjpqTaZWMhhgpe3FWTrIIKPsZ+CDEkr6SuO2b6cMpyhliNi2G1FGpNv1jl9GDxiY5OL0j84ypuntj/QIxYfwN+Qhq4uHK9q1nwg870nFne7ohLYkAFXiCtKHcloKaE3XYSBhWEI1vtqx8oA+STVylP+nDIn0gXn9vbrkOtdo/bsUfrrPSUTIH0n47coyG9mk2RT1fg1VDdIn8Q1uSoaBiUkvOEofjH5dTLyOiJ2mYxE99JHiQCIrRsHE50j/xNG/kT8iq0eXTwdgYdwjmNZ6Y92SpfMr0omsYNzXndKaNbskJH3wx+DI5OHbeafQYhsH68f4Y49nHPm08EcrjNcf6WMKfzodG1vBWGPSEfSV1NL6LYfjNqXwCNuR14Fn71bzH/M9eX9jkqigraae5/h8S3F5e8QLeQxe/+SC407r13tkW+MCHqoof0Mu55EPYCD8QYbhkgBokxVsyj5Lvdfa5wAkk4RjRvba98RRTXmcKZjH8MnrUu/HUXh7l4byfwGF1Z23Hsv6+AAAAABJRU5ErkJggg==" alt="NRIscan" class="w-9 h-9 rounded-xl object-cover shadow-sm" />
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">NRIscan</h1>
+          <p class="text-xs text-slate-500">PDF Scanner &amp; Expat Utility</p>
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-1.5">
+      <nav aria-label="Primary Navigation" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition" data-tab="scanner" aria-selected="true">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10"/></svg>
+          PDF Scanner
+        </button>
+        <button type="button" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition" data-tab="remittance" aria-selected="false">
+          <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+          Exchange Rates
+        </button>
+        <button type="button" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition" data-tab="commitments" aria-selected="false">
+          <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+          India EMIs &amp; Bills
+        </button>
+        <button type="button" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition" data-tab="documents" aria-selected="false">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          Document Vault
+        </button>
+        <button type="button" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition" data-tab="overview" aria-selected="false">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          Overview
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2.5 sm:pt-3 pb-20 space-y-5">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="hidden space-y-6">
+      <!-- KPI Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+            <span>Monthly Local Balance</span>
+            <i data-lucide="wallet" class="w-4 h-4 text-indigo-600"></i>
+          </div>
+          <div id="kpiLocalBalance" class="mt-2 text-2xl font-bold text-slate-900">--</div>
+          <div id="kpiLocalSub" class="mt-1 text-xs text-slate-500">--</div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+            <span>India Monthly Commitments</span>
+            <i data-lucide="landmark" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div id="kpiIndiaTotal" class="mt-2 text-2xl font-bold text-slate-900">--</div>
+          <div id="kpiIndiaSub" class="mt-1 text-xs text-slate-500">--</div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+            <span>Total Remitted (Logged)</span>
+            <i data-lucide="send" class="w-4 h-4 text-sky-600"></i>
+          </div>
+          <div id="kpiRemittedTotal" class="mt-2 text-2xl font-bold text-slate-900">--</div>
+          <div id="kpiRemittedSub" class="mt-1 text-xs text-slate-500">--</div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+            <span>Document Alerts (&le;60d)</span>
+            <i data-lucide="file-warning" class="w-4 h-4 text-amber-600"></i>
+          </div>
+          <div id="kpiDocAlerts" class="mt-2 text-2xl font-bold text-slate-900">--</div>
+          <div id="kpiDocSub" class="mt-1 text-xs text-slate-500">--</div>
+        </div>
+      </div>
+
+      <!-- Budget Settings + Quick Converter -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Chart -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">6-Month Remittance vs. India Commitments</h2>
+              <p class="text-xs text-slate-500">Compare money sent home (INR) against your monthly India obligations</p>
+            </div>
+            <span id="overviewRateBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+              1 OMR = ₹242.10
+            </span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="cashflowChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Local Salary & Quick Expense Adjuster -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Monthly Local Budget</h2>
+            <p class="text-xs text-slate-500">Update your monthly salary &amp; local living expenses</p>
+          </div>
+          <form id="budgetForm" class="space-y-3">
+            <div>
+              <label for="inputMonthlyIncome" class="block text-xs font-medium text-slate-700 mb-1">Monthly Income (<span class="cur-label">OMR</span>)</label>
+              <input id="inputMonthlyIncome" type="number" step="0.01" min="0" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="inputLocalExpense" class="block text-xs font-medium text-slate-700 mb-1">Local Rent &amp; Living (<span class="cur-label">OMR</span>)</label>
+              <input id="inputLocalExpense" type="number" step="0.01" min="0" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <button type="submit" class="w-full py-2 px-4 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition">
+              Save Monthly Budget
+            </button>
+          </form>
+
+          <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+            <div class="flex justify-between text-slate-600">
+              <span>India Commitments Needed:</span>
+              <span id="budgetIndiaNeeded" class="font-semibold text-slate-900">--</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Net Monthly Savings:</span>
+              <span id="budgetNetSavings" class="font-semibold text-emerald-600">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Items Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-semibold text-slate-900">Pending India Commitments</h2>
+            <button type="button" data-jump-tab="commitments" class="text-xs font-medium text-indigo-600 hover:underline">View all &rarr;</button>
+          </div>
+          <div id="overviewPendingList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-semibold text-slate-900">Upcoming Document Renewals</h2>
+            <button type="button" data-jump-tab="documents" class="text-xs font-medium text-indigo-600 hover:underline">Manage vault &rarr;</button>
+          </div>
+          <div id="overviewDocAlertsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INDIA EMIS & BILLS -->
+    <section id="tab-commitments" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Add Commitment Form -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
+          <h2 class="text-base font-semibold text-slate-900 mb-1">Add India EMI / Bill</h2>
+          <p class="text-xs text-slate-500 mb-4">Track home loans, family expenses, SIPs, and utilities in INR</p>
+          <form id="commitmentForm" class="space-y-3">
+            <div>
+              <label for="comTitle" class="block text-xs font-medium text-slate-700 mb-1">Title</label>
+              <input id="comTitle" type="text" placeholder="e.g., SBI Home Loan EMI" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="comCategory" class="block text-xs font-medium text-slate-700 mb-1">Category</label>
+              <select id="comCategory" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Loan / EMI">Loan / EMI</option>
+                <option value="Family Support">Family Support</option>
+                <option value="SIP / Investment">SIP / Investment</option>
+                <option value="Insurance / Utility">Insurance / Utility</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="comAmount" class="block text-xs font-medium text-slate-700 mb-1">Amount (INR ₹)</label>
+                <input id="comAmount" type="number" min="1" step="1" placeholder="15000" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="comDueDay" class="block text-xs font-medium text-slate-700 mb-1">Due Day (1-31)</label>
+                <input id="comDueDay" type="number" min="1" max="31" value="5" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition">
+              Add Commitment
+            </button>
+          </form>
+        </div>
+
+        <!-- Commitments List -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Monthly India Commitments</h2>
+              <p id="commitmentsSummaryLine" class="text-xs text-slate-500 mt-0.5">--</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg">
+              <button type="button" class="com-filter-btn px-3 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-sm" data-filter="all">All</button>
+              <button type="button" class="com-filter-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600" data-filter="pending">Pending</button>
+              <button type="button" class="com-filter-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600" data-filter="paid">Paid</button>
+            </div>
+          </div>
+
+          <div id="commitmentsList" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REMITTANCE & RATES -->
+    <section id="tab-remittance" class="hidden space-y-6">
+      <!-- Country / Currency & Data Controls Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+          <span class="text-xs font-medium text-slate-600">Country / Currency:</span>
+          <select id="globalCurrencySelect" aria-label="Local Currency" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none cursor-pointer">
+            <option value="INR">🇮🇳 INR (India)</option>
+            <option value="OMR">🇴🇲 OMR (Oman)</option>
+            <option value="AED">🇦🇪 AED (UAE)</option>
+            <option value="SAR">🇸🇦 SAR (Saudi Arabia)</option>
+            <option value="QAR">🇶🇦 QAR (Qatar)</option>
+            <option value="KWD">🇰🇼 KWD (Kuwait)</option>
+            <option value="BHD">🇧🇭 BHD (Bahrain)</option>
+            <option value="USD">🇺🇸 USD (USA / Global)</option>
+            <option value="GBP">🇬🇧 GBP (UK)</option>
+            <option value="EUR">🇪🇺 EUR (Europe)</option>
+            <option value="CAD">🇨🇦 CAD (Canada)</option>
+            <option value="AUD">🇦🇺 AUD (Australia)</option>
+            <option value="SGD">🇸🇬 SGD (Singapore)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnExportJson" type="button" title="Export Backup JSON" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export</span>
+          </button>
+
+          <label for="importJsonInput" title="Import Backup JSON" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Import</span>
+            <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+          </label>
+
+          <button id="btnResetModal" type="button" title="Reset Sample Data" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-xs font-medium text-rose-700 hover:bg-rose-100 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Currency Converter + Live Fetch -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Instant Currency Converter</h2>
+              <p id="rateSourceText" class="text-xs text-slate-500">Reference rate: Dec 5, 2026</p>
+            </div>
+            <button id="btnFetchLiveRate" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-medium hover:bg-indigo-100 transition border border-indigo-100">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Refresh Live Rate
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="convLocalInput" class="block text-xs font-medium text-slate-700 mb-1">Amount in <span class="cur-label">OMR</span></label>
+              <input id="convLocalInput" type="number" step="0.01" min="0" value="100" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="convInrInput" class="block text-xs font-medium text-slate-700 mb-1">Equivalent in INR (₹)</label>
+              <input id="convInrInput" type="number" step="1" min="0" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <!-- Provider Margin / Fee Estimator -->
+          <div class="pt-3 border-t border-slate-100 space-y-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Transfer Fee &amp; Rate Check</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="calcOfferedRate" class="block text-xs font-medium text-slate-700 mb-1">Provider Rate (₹ per 1 <span class="cur-label">OMR</span>)</label>
+                <input id="calcOfferedRate" type="number" step="0.01" min="0" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="calcFee" class="block text-xs font-medium text-slate-700 mb-1">Transfer Fee (<span class="cur-label">OMR</span>)</label>
+                <input id="calcFee" type="number" step="0.01" min="0" value="1.50" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="text-slate-500">Net INR Received:</span>
+                <span id="calcNetInr" class="ml-1 font-bold text-slate-900 text-sm">--</span>
+              </div>
+              <div>
+                <span class="text-slate-500">Hidden Spread + Fee Cost:</span>
+                <span id="calcCostInr" class="ml-1 font-semibold text-rose-600">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log Remittance Form -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="text-base font-semibold text-slate-900 mb-1">Log a Remittance Transfer</h2>
+          <p class="text-xs text-slate-500 mb-4">Record transfers sent via Wise, Remitly, Bank, or Exchange House</p>
+          <form id="remittanceForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="remDate" class="block text-xs font-medium text-slate-700 mb-1">Transfer Date</label>
+                <input id="remDate" type="date" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="remProvider" class="block text-xs font-medium text-slate-700 mb-1">Provider / Exchange</label>
+                <input id="remProvider" type="text" placeholder="e.g., Wise, Al Ansari, Bank" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label for="remLocalAmt" class="block text-xs font-medium text-slate-700 mb-1">Sent (<span class="cur-label">OMR</span>)</label>
+                <input id="remLocalAmt" type="number" step="0.01" min="0.01" placeholder="200" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="remRate" class="block text-xs font-medium text-slate-700 mb-1">Rate (₹)</label>
+                <input id="remRate" type="number" step="0.01" min="0.01" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="remFee" class="block text-xs font-medium text-slate-700 mb-1">Fee (<span class="cur-label">OMR</span>)</label>
+                <input id="remFee" type="number" step="0.01" min="0" value="1.50" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <div>
+              <label for="remNotes" class="block text-xs font-medium text-slate-700 mb-1">Notes (Optional)</label>
+              <input id="remNotes" type="text" placeholder="e.g., Home loan EMI + parents expenses" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition">
+              Save Transfer Record
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Remittance History Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base font-semibold text-slate-900">Remittance History</h2>
+          <span id="remittanceTotalSummary" class="text-xs font-medium text-slate-500">--</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+                <th class="py-2.5 pr-4 font-semibold">Date</th>
+                <th class="py-2.5 pr-4 font-semibold">Provider</th>
+                <th class="py-2.5 pr-4 font-semibold">Sent</th>
+                <th class="py-2.5 pr-4 font-semibold">Rate</th>
+                <th class="py-2.5 pr-4 font-semibold">Net INR</th>
+                <th class="py-2.5 pr-4 font-semibold">Notes</th>
+                <th class="py-2.5 text-right font-semibold">Action</th>
+              </tr>
+            </thead>
+            <tbody id="remittanceTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DOCUMENT VAULT -->
+    <section id="tab-documents" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Add Document Form -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
+          <h2 class="text-base font-semibold text-slate-900 mb-1">Add Document / Expiry</h2>
+          <p class="text-xs text-slate-500 mb-4">Track Passport, Resident Card, Visa, License, and Insurance</p>
+          <form id="documentForm" class="space-y-3">
+            <div>
+              <label for="docTitle" class="block text-xs font-medium text-slate-700 mb-1">Document Type / Title</label>
+              <input id="docTitle" type="text" placeholder="e.g., Indian Passport" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="docHolder" class="block text-xs font-medium text-slate-700 mb-1">Holder Name</label>
+                <input id="docHolder" type="text" placeholder="Self / Spouse" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="docExpiry" class="block text-xs font-medium text-slate-700 mb-1">Expiry Date</label>
+                <input id="docExpiry" type="date" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <div>
+              <label for="docNumber" class="block text-xs font-medium text-slate-700 mb-1">Reference / Last 4 Digits (Optional)</label>
+              <input id="docNumber" type="text" placeholder="e.g., **** 4821" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="docNotes" class="block text-xs font-medium text-slate-700 mb-1">Notes (Optional)</label>
+              <input id="docNotes" type="text" placeholder="e.g., Renew via Indian Embassy" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="docFile" class="block text-xs font-medium text-slate-700 mb-1">Scan / Upload Copy (Image or PDF)</label>
+              <label for="docFile" class="flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded-lg border border-dashed border-indigo-300 bg-indigo-50/50 text-xs font-medium text-indigo-700 hover:bg-indigo-50 transition cursor-pointer">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+                <span id="docFileLabel">Tap to Scan with Camera or Upload File</span>
+                <input id="docFile" type="file" accept="image/*,application/pdf" capture="environment" class="hidden" />
+              </label>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition">
+              Add to Vault
+            </button>
+          </form>
+        </div>
+
+        <!-- Document Cards -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Document Expiry Vault</h2>
+              <p class="text-xs text-slate-500">Automatic alerts when expiry is within 60 days</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg">
+              <button type="button" class="doc-filter-btn px-3 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-sm" data-doc-filter="all">All</button>
+              <button type="button" class="doc-filter-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600" data-doc-filter="action">Action Needed</button>
+              <button type="button" class="doc-filter-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600" data-doc-filter="valid">Valid</button>
+            </div>
+          </div>
+
+          <div id="documentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 5: DEDICATED PDF DOCUMENT SCANNER -->
+    <section id="tab-scanner" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Scanner Controls -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 h-fit">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Document to PDF Scanner</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Scan multiple pages with your camera or upload images, enhance clarity, and download as a single PDF</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btnOpenLiveCam" type="button" class="flex flex-col items-center justify-center gap-1.5 px-2 py-3.5 rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/60 text-sky-700 hover:bg-sky-100/70 transition text-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              <span class="text-[11px] font-semibold">Live Cam</span>
+            </button>
+            <label for="scannerCameraInput" class="flex flex-col items-center justify-center gap-1.5 px-2 py-3.5 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 text-indigo-700 hover:bg-indigo-100/70 transition text-center cursor-pointer">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <circle cx="12" cy="13" r="3.2"/>
+              </svg>
+              <span class="text-[11px] font-semibold">Camera Scan</span>
+            </label>
+            <label for="scannerFileInput" class="flex flex-col items-center justify-center gap-1.5 px-2 py-3.5 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 text-emerald-700 hover:bg-emerald-100/70 transition text-center cursor-pointer">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2" ry="2"/>
+                <circle cx="8.5" cy="10.5" r="1.5"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 19"/>
+              </svg>
+              <span class="text-[11px] font-semibold">Gallery / Photos</span>
+            </label>
+          </div>
+          <input id="scannerCameraInput" type="file" accept="image/*" capture="environment" class="sr-only" />
+          <input id="scannerFileInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic" multiple class="sr-only" />
+
+          <div class="space-y-3 pt-2 border-t border-slate-100">
+            <div>
+              <label for="scanPdfName" class="block text-xs font-medium text-slate-700 mb-1">PDF File Name</label>
+              <input id="scanPdfName" type="text" value="Scanned_Document" placeholder="e.g., Passport_Copy" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="scanFilterMode" class="block text-xs font-medium text-slate-700 mb-1">Scan Filter</label>
+                <select id="scanFilterMode" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="magic">Magic Color (iScanner)</option>
+                  <option value="bw">B&amp;W Document</option>
+                  <option value="grayscale">Grayscale</option>
+                  <option value="original">Original Color</option>
+                </select>
+              </div>
+              <div>
+                <label for="scanPageSize" class="block text-xs font-medium text-slate-700 mb-1">Page Size</label>
+                <select id="scanPageSize" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="a4">A4 (Standard)</option>
+                  <option value="letter">Letter</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="scanPdfPassword" class="block text-xs font-medium text-slate-700 mb-1">PDF Password Lock (Optional)</label>
+              <div class="relative">
+                <input id="scanPdfPassword" type="password" placeholder="Leave blank for no lock" class="w-full px-3 py-2 pr-14 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button id="btnTogglePdfPwd" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded text-xs font-medium text-slate-500 hover:text-slate-800">Show</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <button id="btnDownloadScannedPdf" type="button" class="w-full py-2.5 px-4 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Create &amp; Download PDF
+            </button>
+            <button id="btnSaveScanToVault" type="button" class="w-full py-2 px-4 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              Also Save PDF to Document Vault
+            </button>
+            <button id="btnClearScannerPages" type="button" class="w-full py-1.5 px-3 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 transition">
+              Clear All Pages
+            </button>
+          </div>
+        </div>
+
+        <!-- Scanned Pages Preview Queue -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Scanned Pages Queue</h2>
+              <p id="scannerPageCount" class="text-xs text-slate-500">0 pages added</p>
+            </div>
+            <span class="text-xs text-slate-400">Supports up to 100 pages • Rotate, reorder, or edit</span>
+          </div>
+          <div id="scannerProgressWrap" class="hidden space-y-1.5 bg-indigo-50/70 border border-indigo-100 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-medium text-indigo-800">
+              <span id="scannerProgressText">Processing pages...</span>
+              <span id="scannerProgressPct">0%</span>
+            </div>
+            <div class="w-full h-2 bg-indigo-100 rounded-full overflow-hidden">
+              <div id="scannerProgressBar" class="h-full bg-indigo-600 transition-all duration-150" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div id="scannerPagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Merge Multiple PDFs Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Merge Multiple PDFs</h2>
+            <p class="text-xs text-slate-500">Select 2 or more existing PDF files, arrange their order, and combine them into one PDF</p>
+          </div>
+          <label for="mergePdfInput" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-medium hover:bg-slate-800 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Add PDF Files
+            <input id="mergePdfInput" type="file" accept="application/pdf,.pdf" multiple class="sr-only" />
+          </label>
+        </div>
+
+        <div id="mergePdfList" class="space-y-2"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-2 flex-1 min-w-[200px] max-w-sm">
+            <label for="mergePdfName" class="text-xs font-medium text-slate-700 whitespace-nowrap">Output Name:</label>
+            <input id="mergePdfName" type="text" value="Merged_Document" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnClearMergePdfs" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 transition">Clear</button>
+            <button id="btnMergeDownload" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">
+              Merge &amp; Download PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved PDFs (Recent Scans & Merged) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Saved PDFs (Scans &amp; Merged History)</h2>
+            <p class="text-xs text-slate-500">Downloaded PDFs go to your device's <strong>Downloads</strong> folder and stay listed here for quick preview or re-download</p>
+          </div>
+          <span id="savedPdfsCount" class="text-xs font-medium text-slate-500">0 files</span>
+        </div>
+        <div id="savedPdfsList" class="space-y-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Camera Viewfinder Modal -->
+  <div id="liveCamModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex flex-col items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between text-white">
+        <span class="text-sm font-semibold">Live Document Camera</span>
+        <button id="btnCloseLiveCam" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium">Close</button>
+      </div>
+      <div class="relative bg-black flex items-center justify-center min-h-[300px]">
+        <video id="liveCamVideo" autoplay playsinline muted class="w-full max-h-[60vh] object-contain"></video>
+        <div class="pointer-events-none absolute inset-6 border-2 border-dashed border-sky-400/70 rounded-xl"></div>
+      </div>
+      <div class="p-4 flex items-center justify-center gap-4 bg-slate-900">
+        <button id="btnCaptureLiveCam" type="button" class="px-6 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg transition">
+          Capture Page
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iScanner-Style Page Editor Modal (4-Corner Crop, Filters, Signature) -->
+  <div id="pageEditorModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[94vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm sm:text-base font-semibold text-slate-900">Edit Scanned Page</h3>
+          <p class="text-xs text-slate-500">Drag the 4 blue corners to align document edges, apply filters, or add signature</p>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="btnEdUndo" type="button" disabled class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40">Undo</button>
+          <button id="btnEdRedo" type="button" disabled class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40">Redo</button>
+          <button id="btnEditorCancel" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button id="btnEditorSave" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Save Page</button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-3 bg-slate-100">
+        <!-- Interactive Canvas -->
+        <div class="lg:col-span-2 p-3 sm:p-4 flex flex-col items-center justify-center select-none">
+          <canvas id="editorCanvas" class="max-w-full max-h-[55vh] lg:max-h-[65vh] rounded-lg shadow-md bg-white touch-none cursor-crosshair"></canvas>
+          <div id="stampAdjustBar" class="hidden mt-2.5 w-full max-w-md bg-white border border-indigo-200 rounded-xl p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-indigo-700">Drag stamp on page to position</span>
+            <div class="flex items-center gap-2">
+              <label for="stampSizeRange" class="text-slate-600">Size:</label>
+              <input id="stampSizeRange" type="range" min="15" max="60" value="28" class="w-20 accent-indigo-600" />
+              <button id="btnApplyActiveStamp" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Apply</button>
+              <button id="btnCancelActiveStamp" type="button" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editor Controls -->
+        <div class="bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-4 space-y-4 lg:overflow-y-auto">
+          <div class="space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">1. Perspective Crop</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnAutoDetectEdges" type="button" class="py-1.5 px-2.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold hover:bg-indigo-100 transition">
+                Auto Select
+              </button>
+              <button id="btnResetCrop" type="button" class="py-1.5 px-2.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100 transition">
+                Manual Select (Original)
+              </button>
+              <button id="btnApplyPerspectiveCrop" type="button" class="col-span-2 py-2 px-3 rounded-lg bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700 transition">
+                Apply Crop &amp; Straighten
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-slate-100">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">2. Scan Filter</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-ed-filter="magic" class="ed-filter-btn py-1.5 px-2.5 rounded-lg border border-slate-200 text-xs font-medium hover:bg-slate-50">Magic Color</button>
+              <button type="button" data-ed-filter="bw" class="ed-filter-btn py-1.5 px-2.5 rounded-lg border border-slate-200 text-xs font-medium hover:bg-slate-50">B&amp;W Scan</button>
+              <button type="button" data-ed-filter="grayscale" class="ed-filter-btn py-1.5 px-2.5 rounded-lg border border-slate-200 text-xs font-medium hover:bg-slate-50">Grayscale</button>
+              <button type="button" data-ed-filter="original" class="ed-filter-btn py-1.5 px-2.5 rounded-lg border border-slate-200 text-xs font-medium hover:bg-slate-50">Original</button>
+            </div>
+            <div class="pt-1 space-y-2">
+              <div>
+                <div class="flex justify-between text-xs text-slate-600 mb-0.5">
+                  <span>Brightness</span>
+                  <span id="edBrightVal">0</span>
+                </div>
+                <input id="edBrightness" type="range" min="-50" max="50" value="0" class="w-full accent-indigo-600" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-slate-600 mb-0.5">
+                  <span>Contrast</span>
+                  <span id="edContrastVal">0</span>
+                </div>
+                <input id="edContrast" type="range" min="-50" max="50" value="0" class="w-full accent-indigo-600" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">3. Sign &amp; Color</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-ink-color="#0f172a" class="w-4 h-4 rounded-full bg-slate-900 border border-slate-300" title="Black"></button>
+                <button type="button" data-ink-color="#1d4ed8" class="w-4 h-4 rounded-full bg-blue-700 border border-slate-300" title="Blue Ink"></button>
+                <button type="button" data-ink-color="#dc2626" class="w-4 h-4 rounded-full bg-red-600 border border-slate-300" title="Red"></button>
+                <button type="button" data-ink-color="#15803d" class="w-4 h-4 rounded-full bg-green-700 border border-slate-300" title="Green"></button>
+                <input id="edInkColor" type="color" value="#1d4ed8" title="Custom Color" class="w-5 h-5 p-0 border-0 rounded cursor-pointer" />
+                <button id="btnClearSigPad" type="button" class="ml-1 text-xs text-rose-600 hover:underline">Clear</button>
+              </div>
+            </div>
+            <canvas id="sigPadCanvas" width="260" height="90" class="w-full h-24 rounded-lg border border-slate-300 bg-slate-50 touch-none cursor-crosshair"></canvas>
+            <button id="btnStampSignature" type="button" class="w-full py-2 px-3 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition">
+              Place Movable Signature
+            </button>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-slate-100">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">4. Add Movable Text Stamp</div>
+            <div class="flex gap-2">
+              <input id="edStampText" type="text" placeholder="e.g., Self Attested / Date" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="btnStampText" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">Place</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Page Document Preview Modal -->
+  <div id="docPreviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="docPreviewTitle" class="text-sm sm:text-base font-semibold text-slate-900">Document Preview</h3>
+          <p id="docPreviewMeta" class="text-xs text-slate-500">--</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="docPreviewDownload" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-medium hover:bg-indigo-100 transition">
+            Download
+          </button>
+          <button id="btnCloseDocPreview" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">
+            Close
+          </button>
+        </div>
+      </div>
+      <div id="docPreviewBody" class="p-4 overflow-auto flex-1 bg-slate-50 flex items-center justify-center min-h-[260px]"></div>
+    </div>
+  </div>
+
+  <!-- In-Page Confirmation Modal (Reset) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-2.5 text-rose-600">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        <h3 class="text-base font-semibold text-slate-900">Reset Sample Data?</h3>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600">This will restore the default starter records and overwrite your current changes in this browser.</p>
+      <div class="flex justify-end gap-2">
+        <button id="btnCancelReset" type="button" class="px-3.5 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button id="btnConfirmReset" type="button" class="px-3.5 py-2 rounded-lg bg-rose-600 text-white text-xs sm:text-sm font-medium hover:bg-rose-700">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <span id="toastMessage">Saved</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'pravasiflow_state_v1';
+
+      // Grounded exchange rates as of Dec 5, 2026
+      const DEFAULT_RATES = {
+        INR: 1.00,
+        OMR: 242.10,
+        AED: 25.32,
+        SAR: 24.76,
+        QAR: 25.57,
+        KWD: 299.13,
+        BHD: 247.39,
+        USD: 93.04,
+        GBP: 120.83,
+        EUR: 100.68,
+        CAD: 65.34,
+        AUD: 61.20,
+        SGD: 72.17
+      };
+
+      function getDefaultState() {
+        return {
+          currency: 'OMR',
+          rates: { ...DEFAULT_RATES },
+          rateSource: 'Reference rate (Dec 5, 2026)',
+          monthlyIncome: 650,
+          localExpense: 240,
+          commitments: [
+            { id: 'c1', title: 'Home Loan EMI', category: 'Loan / EMI', amountInr: 24500, dueDay: 5, paid: false },
+            { id: 'c2', title: 'Family Monthly Expense', category: 'Family Support', amountInr: 20000, dueDay: 1, paid: true },
+            { id: 'c3', title: 'NRI Mutual Fund SIP', category: 'SIP / Investment', amountInr: 10000, dueDay: 10, paid: false },
+            { id: 'c4', title: 'Parents Health Insurance', category: 'Insurance / Utility', amountInr: 3200, dueDay: 18, paid: false }
+          ],
+          remittances: [
+            { id: 'r1', date: '2026-12-02', provider: 'Wise', localAmount: 220, rate: 241.80, feeLocal: 1.45, notes: 'December family & EMI' },
+            { id: 'r2', date: '2026-11-03', provider: 'Exchange House', localAmount: 250, rate: 240.90, feeLocal: 1.50, notes: 'November transfer' },
+            { id: 'r3', date: '2026-10-04', provider: 'Wise', localAmount: 240, rate: 239.50, feeLocal: 1.45, notes: 'October transfer' },
+            { id: 'r4', date: '2026-09-02', provider: 'Bank Remit', localAmount: 230, rate: 238.90, feeLocal: 2.00, notes: 'September transfer' },
+            { id: 'r5', date: '2026-08-05', provider: 'Wise', localAmount: 260, rate: 238.10, feeLocal: 1.45, notes: 'August transfer' },
+            { id: 'r6', date: '2026-07-03', provider: 'Exchange House', localAmount: 215, rate: 237.40, feeLocal: 1.50, notes: 'July transfer' }
+          ],
+          savedPdfs: [],
+          documents: [
+            { id: 'd1', title: 'Resident Card / Civil ID', holder: 'Self', expiryDate: '2027-01-12', docNumber: '**** 7821', notes: 'Renew 30 days before expiry' },
+            { id: 'd2', title: 'Indian Passport', holder: 'Self', expiryDate: '2028-08-20', docNumber: '**** 4410', notes: 'Embassy renewal if <6 months' },
+            { id: 'd3', title: 'Oman Driving License', holder: 'Self', expiryDate: '2026-12-28', docNumber: '**** 9104', notes: 'ROP renewal online' },
+            { id: 'd4', title: 'Car Insurance Policy', holder: 'Self', expiryDate: '2027-04-15', docNumber: 'POL-8832', notes: 'Comprehensive cover' }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            rates: { ...def.rates, ...(parsed.rates || {}) }
+          };
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota / sandbox restrictions
+        }
+      }
+
+      let state = loadState();
+      let activeTab = 'scanner';
+      let comFilter = 'all';
+      let docFilter = 'all';
+      let cashflowChartInstance = null;
+      let toastTimer = null;
+      const DOC_DB_NAME = 'pravasiflow_docs_v1';
+      const DOC_STORE = 'files';
+      const docMemoryFallback = {};
+      let pendingScanFile = null;
+
+      function openDocDb() {
+        return new Promise((resolve, reject) => {
+          try {
+            if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+            const req = indexedDB.open(DOC_DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(DOC_STORE)) {
+                db.createObjectStore(DOC_STORE, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function saveDocFile(id, fileObj) {
+        docMemoryFallback[id] = fileObj;
+        try {
+          const db = await openDocDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(DOC_STORE, 'readwrite');
+            tx.objectStore(DOC_STORE).put({ id, ...fileObj });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (err) {
+          // In-memory fallback already populated
+        }
+      }
+
+      async function getDocFile(id) {
+        if (docMemoryFallback[id]) return docMemoryFallback[id];
+        try {
+          const db = await openDocDb();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(DOC_STORE, 'readonly');
+            const req = tx.objectStore(DOC_STORE).get(id);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (err) {
+          return null;
+        }
+      }
+
+      async function deleteDocFile(id) {
+        delete docMemoryFallback[id];
+        try {
+          const db = await openDocDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(DOC_STORE, 'readwrite');
+            tx.objectStore(DOC_STORE).delete(id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function processSelectedFile(file) {
+        return new Promise((resolve, reject) => {
+          if (!file) return resolve(null);
+          if (file.type === 'application/pdf') {
+            if (file.size > 4 * 1024 * 1024) {
+              return reject(new Error('PDF must be under 4 MB'));
+            }
+            const reader = new FileReader();
+            reader.onload = () => resolve({ name: file.name, mime: file.type, dataUrl: reader.result });
+            reader.onerror = () => reject(new Error('Failed to read PDF'));
+            reader.readAsDataURL(file);
+            return;
+          }
+          if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const img = new Image();
+              img.onload = () => {
+                const maxW = 1400;
+                const scale = img.width > maxW ? maxW / img.width : 1;
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                resolve({ name: file.name, mime: 'image/jpeg', dataUrl });
+              };
+              img.onerror = () => reject(new Error('Invalid image'));
+              img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+            return;
+          }
+          reject(new Error('Only Image or PDF files are supported'));
+        });
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function formatInr(val) {
+        const num = Number(val) || 0;
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      function formatLocal(val, cur) {
+        const num = Number(val) || 0;
+        return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (cur || state.currency);
+      }
+
+      function getCurrentRate() {
+        return Number(state.rates[state.currency]) || DEFAULT_RATES[state.currency] || 1;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getDaysUntil(dateStr) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(dateStr + 'T00:00:00');
+        if (isNaN(target.getTime())) return 9999;
+        return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      }
+
+      function getDocStatus(days) {
+        if (days < 0) return { label: 'Expired', badge: 'bg-rose-100 text-rose-700 border-rose-200', urgent: true };
+        if (days <= 30) return { label: days + 'd left (Urgent)', badge: 'bg-rose-100 text-rose-700 border-rose-200', urgent: true };
+        if (days <= 60) return { label: days + 'd left (Soon)', badge: 'bg-amber-100 text-amber-800 border-amber-200', urgent: true };
+        return { label: days + 'd left', badge: 'bg-emerald-100 text-emerald-700 border-emerald-200', urgent: false };
+      }
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        ['overview', 'commitments', 'remittance', 'documents', 'scanner'].forEach(t => {
+          const panel = document.getElementById('tab-' + t);
+          if (panel) panel.classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
+        });
+        if (tabName === 'overview') {
+          renderChart();
+        }
+      }
+
+      function renderCurrencyLabels() {
+        document.querySelectorAll('.cur-label').forEach(el => {
+          el.textContent = state.currency;
+        });
+        document.getElementById('globalCurrencySelect').value = state.currency;
+        const rate = getCurrentRate();
+        document.getElementById('overviewRateBadge').textContent = `1 ${state.currency} = ₹${rate.toFixed(2)}`;
+        document.getElementById('rateSourceText').textContent = state.rateSource || 'Reference rate (Dec 5, 2026)';
+      }
+
+      function renderOverview() {
+        const rate = getCurrentRate();
+        const income = Number(state.monthlyIncome) || 0;
+        const expense = Number(state.localExpense) || 0;
+        const localRemaining = income - expense;
+
+        const totalCommitmentsInr = state.commitments.reduce((acc, c) => acc + (Number(c.amountInr) || 0), 0);
+        const pendingCommitments = state.commitments.filter(c => !c.paid);
+        const pendingInr = pendingCommitments.reduce((acc, c) => acc + (Number(c.amountInr) || 0), 0);
+        const commitmentsInLocal = rate > 0 ? totalCommitmentsInr / rate : 0;
+
+        const totalRemittedInr = state.remittances.reduce((acc, r) => {
+          const netLocal = Math.max(0, (Number(r.localAmount) || 0) - (Number(r.feeLocal) || 0));
+          return acc + netLocal * (Number(r.rate) || 0);
+        }, 0);
+
+        const urgentDocs = state.documents
+          .map(d => ({ ...d, days: getDaysUntil(d.expiryDate) }))
+          .filter(d => d.days <= 60)
+          .sort((a, b) => a.days - b.days);
+
+        // KPI 1
+        document.getElementById('kpiLocalBalance').textContent = formatLocal(localRemaining);
+        document.getElementById('kpiLocalSub').textContent = `Income ${formatLocal(income)} • Spent ${formatLocal(expense)}`;
+
+        // KPI 2
+        document.getElementById('kpiIndiaTotal').textContent = formatInr(totalCommitmentsInr);
+        document.getElementById('kpiIndiaSub').textContent = `≈ ${formatLocal(commitmentsInLocal)} (${pendingCommitments.length} pending)`;
+
+        // KPI 3
+        document.getElementById('kpiRemittedTotal').textContent = formatInr(totalRemittedInr);
+        document.getElementById('kpiRemittedSub').textContent = `${state.remittances.length} transfers logged`;
+
+        // KPI 4
+        document.getElementById('kpiDocAlerts').textContent = `${urgentDocs.length} Alert${urgentDocs.length === 1 ? '' : 's'}`;
+        document.getElementById('kpiDocSub').textContent = urgentDocs.length > 0
+          ? `Next: ${urgentDocs[0].title} (${urgentDocs[0].days}d)`
+          : 'All documents valid (>60d)';
+
+        // Budget inputs & summary
+        document.getElementById('inputMonthlyIncome').value = income;
+        document.getElementById('inputLocalExpense').value = expense;
+        document.getElementById('budgetIndiaNeeded').textContent = `${formatLocal(commitmentsInLocal)} (${formatInr(totalCommitmentsInr)})`;
+        const netSavingsLocal = localRemaining - commitmentsInLocal;
+        const netEl = document.getElementById('budgetNetSavings');
+        netEl.textContent = formatLocal(netSavingsLocal);
+        netEl.className = 'font-semibold ' + (netSavingsLocal >= 0 ? 'text-emerald-600' : 'text-rose-600');
+
+        // Overview Pending List
+        const pendingContainer = document.getElementById('overviewPendingList');
+        if (pendingCommitments.length === 0) {
+          pendingContainer.innerHTML = `<div class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-xl p-3">All India EMIs &amp; bills are marked paid for this month!</div>`;
+        } else {
+          pendingContainer.innerHTML = pendingCommitments.slice(0, 4).map(c => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div>
+                <div class="text-sm font-medium text-slate-900">${escapeHtml(c.title)}</div>
+                <div class="text-xs text-slate-500">Due Day ${c.dueDay} • ${escapeHtml(c.category)}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-semibold text-slate-900">${formatInr(c.amountInr)}</div>
+                <button type="button" data-quick-pay="${escapeHtml(c.id)}" class="text-xs font-medium text-indigo-600 hover:underline">Mark Paid</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // Overview Doc Alerts List
+        const docAlertContainer = document.getElementById('overviewDocAlertsList');
+        if (urgentDocs.length === 0) {
+          docAlertContainer.innerHTML = `<div class="text-xs text-slate-500 bg-slate-50 border border-slate-100 rounded-xl p-3">No documents expiring in the next 60 days.</div>`;
+        } else {
+          docAlertContainer.innerHTML = urgentDocs.slice(0, 4).map(d => {
+            const st = getDocStatus(d.days);
+            return `
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                <div>
+                  <div class="text-sm font-medium text-slate-900">${escapeHtml(d.title)}</div>
+                  <div class="text-xs text-slate-500">${escapeHtml(d.holder)} • Exp: ${escapeHtml(d.expiryDate)}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-medium border ${st.badge}">${escapeHtml(st.label)}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        if (activeTab === 'overview') renderChart();
+      }
+
+      function renderChart() {
+        const canvas = document.getElementById('cashflowChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+
+        // Group remittances by YYYY-MM for last 6 months
+        const monthMap = {};
+        const now = new Date();
+        const labels = [];
+        const keys = [];
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+          keys.push(key);
+          labels.push(d.toLocaleString('en-US', { month: 'short', year: '2-digit' }));
+          monthMap[key] = 0;
+        }
+
+        state.remittances.forEach(r => {
+          const key = (r.date || '').slice(0, 7);
+          if (Object.prototype.hasOwnProperty.call(monthMap, key)) {
+            const netLocal = Math.max(0, (Number(r.localAmount) || 0) - (Number(r.feeLocal) || 0));
+            monthMap[key] += Math.round(netLocal * (Number(r.rate) || 0));
+          }
+        });
+
+        const remittedSeries = keys.map(k => monthMap[k]);
+        const monthlyCommitmentInr = Math.round(state.commitments.reduce((acc, c) => acc + (Number(c.amountInr) || 0), 0));
+        const commitmentSeries = keys.map(() => monthlyCommitmentInr);
+
+        if (cashflowChartInstance) {
+          cashflowChartInstance.destroy();
+        }
+
+        cashflowChartInstance = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Remitted to India (₹)',
+                data: remittedSeries,
+                backgroundColor: '#4f46e5',
+                borderRadius: 6
+              },
+              {
+                label: 'Monthly India Commitments (₹)',
+                data: commitmentSeries,
+                type: 'line',
+                borderColor: '#10b981',
+                backgroundColor: '#10b981',
+                borderWidth: 2,
+                tension: 0.25,
+                pointRadius: 3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { boxWidth: 12, font: { size: 11 } }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  font: { size: 11 },
+                  callback: val => '₹' + Number(val).toLocaleString('en-IN')
+                }
+              },
+              x: {
+                ticks: { font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      function renderCommitments() {
+        const rate = getCurrentRate();
+        const listEl = document.getElementById('commitmentsList');
+        const totalInr = state.commitments.reduce((acc, c) => acc + (Number(c.amountInr) || 0), 0);
+        const paidInr = state.commitments.filter(c => c.paid).reduce((acc, c) => acc + (Number(c.amountInr) || 0), 0);
+        const pendingInr = totalInr - paidInr;
+
+        document.getElementById('commitmentsSummaryLine').textContent =
+          `Total: ${formatInr(totalInr)} (${formatLocal(rate > 0 ? totalInr / rate : 0)}) • Paid: ${formatInr(paidInr)} • Pending: ${formatInr(pendingInr)}`;
+
+        const filtered = state.commitments.filter(c => {
+          if (comFilter === 'pending') return !c.paid;
+          if (comFilter === 'paid') return c.paid;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="py-8 text-center text-xs text-slate-500">No commitments match this filter.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(c => {
+          const localEq = rate > 0 ? c.amountInr / rate : 0;
+          return `
+            <div class="py-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <button type="button" data-toggle-com="${escapeHtml(c.id)}" class="w-6 h-6 rounded-full border flex items-center justify-center transition ${c.paid ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 text-transparent hover:border-indigo-500'}" title="Toggle Paid">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </button>
+                <div>
+                  <div class="text-sm font-medium ${c.paid ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(c.title)}</div>
+                  <div class="text-xs text-slate-500">${escapeHtml(c.category)} • Due Day ${c.dueDay}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="text-right">
+                  <div class="text-sm font-semibold text-slate-900">${formatInr(c.amountInr)}</div>
+                  <div class="text-xs text-slate-500">≈ ${formatLocal(localEq)}</div>
+                </div>
+                <button type="button" data-del-com="${escapeHtml(c.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function updateConverterFromLocal() {
+        const rate = getCurrentRate();
+        const localVal = parseFloat(document.getElementById('convLocalInput').value) || 0;
+        document.getElementById('convInrInput').value = (localVal * rate).toFixed(0);
+        updateFeeCalculator();
+      }
+
+      function updateConverterFromInr() {
+        const rate = getCurrentRate();
+        const inrVal = parseFloat(document.getElementById('convInrInput').value) || 0;
+        document.getElementById('convLocalInput').value = rate > 0 ? (inrVal / rate).toFixed(2) : '0.00';
+        updateFeeCalculator();
+      }
+
+      function updateFeeCalculator() {
+        const rate = getCurrentRate();
+        const sendLocal = parseFloat(document.getElementById('convLocalInput').value) || 0;
+        const offeredRate = parseFloat(document.getElementById('calcOfferedRate').value) || 0;
+        const feeLocal = parseFloat(document.getElementById('calcFee').value) || 0;
+
+        const netLocal = Math.max(0, sendLocal - feeLocal);
+        const netInr = netLocal * offeredRate;
+        const midMarketInr = sendLocal * rate;
+        const diffInr = Math.max(0, midMarketInr - netInr);
+
+        document.getElementById('calcNetInr').textContent = formatInr(netInr);
+        document.getElementById('calcCostInr').textContent = formatInr(diffInr);
+      }
+
+      function renderRemittances() {
+        const tbody = document.getElementById('remittanceTableBody');
+        const rate = getCurrentRate();
+
+        // Sync default rate inputs if empty
+        const calcOffered = document.getElementById('calcOfferedRate');
+        if (!calcOffered.dataset.userEdited) {
+          calcOffered.value = (state.currency === "INR" ? 1.00 : Math.max(0.01, rate - 0.80)).toFixed(2);
+        }
+        const remRateInput = document.getElementById('remRate');
+        if (!remRateInput.value) {
+          remRateInput.value = rate.toFixed(2);
+        }
+
+        const totalLocal = state.remittances.reduce((acc, r) => acc + (Number(r.localAmount) || 0), 0);
+        const totalInr = state.remittances.reduce((acc, r) => {
+          const netLocal = Math.max(0, (Number(r.localAmount) || 0) - (Number(r.feeLocal) || 0));
+          return acc + netLocal * (Number(r.rate) || 0);
+        }, 0);
+        document.getElementById('remittanceTotalSummary').textContent =
+          `Total Sent: ${formatLocal(totalLocal)} → ${formatInr(totalInr)}`;
+
+        if (state.remittances.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-500">No remittance transfers logged yet.</td></tr>`;
+          return;
+        }
+
+        const sorted = [...state.remittances].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        tbody.innerHTML = sorted.map(r => {
+          const netLocal = Math.max(0, (Number(r.localAmount) || 0) - (Number(r.feeLocal) || 0));
+          const netInr = netLocal * (Number(r.rate) || 0);
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-2.5 pr-4 text-xs sm:text-sm text-slate-700 whitespace-nowrap">${escapeHtml(r.date)}</td>
+              <td class="py-2.5 pr-4 text-xs sm:text-sm font-medium text-slate-900 whitespace-nowrap">${escapeHtml(r.provider)}</td>
+              <td class="py-2.5 pr-4 text-xs sm:text-sm text-slate-700 whitespace-nowrap">${Number(r.localAmount).toFixed(2)} ${escapeHtml(r.currency || state.currency)} <span class="text-xs text-slate-400">(-${Number(r.feeLocal).toFixed(2)} fee)</span></td>
+              <td class="py-2.5 pr-4 text-xs sm:text-sm text-slate-700 whitespace-nowrap">₹${Number(r.rate).toFixed(2)}</td>
+              <td class="py-2.5 pr-4 text-xs sm:text-sm font-semibold text-emerald-700 whitespace-nowrap">${formatInr(netInr)}</td>
+              <td class="py-2.5 pr-4 text-xs text-slate-500 max-w-xs truncate">${escapeHtml(r.notes || '—')}</td>
+              <td class="py-2.5 text-right">
+                <button type="button" data-del-rem="${escapeHtml(r.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderDocuments() {
+        const grid = document.getElementById('documentsGrid');
+        const enriched = state.documents
+          .map(d => {
+            const days = getDaysUntil(d.expiryDate);
+            return { ...d, days, status: getDocStatus(days) };
+          })
+          .sort((a, b) => a.days - b.days);
+
+        const filtered = enriched.filter(d => {
+          if (docFilter === 'action') return d.status.urgent;
+          if (docFilter === 'valid') return !d.status.urgent;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="sm:col-span-2 py-8 text-center text-xs text-slate-500">No documents match this filter.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(d => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold text-slate-900">${escapeHtml(d.title)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(d.holder)}${d.docNumber ? ' • ' + escapeHtml(d.docNumber) : ''}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-medium border whitespace-nowrap ${d.status.badge}">${escapeHtml(d.status.label)}</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/80 text-xs gap-2">
+              <span class="text-slate-600">Exp: <strong class="text-slate-800">${escapeHtml(d.expiryDate)}</strong></span>
+              <div class="flex items-center gap-3">
+                ${d.hasFile ? `<button type="button" data-view-doc="${escapeHtml(d.id)}" class="text-indigo-600 hover:underline font-semibold">View Scan</button>` : '<span class="text-slate-400">No scan</span>'}
+                <button type="button" data-del-doc="${escapeHtml(d.id)}" class="text-rose-600 hover:underline font-medium">Remove</button>
+              </div>
+            </div>
+            ${d.notes ? `<div class="text-xs text-slate-500">${escapeHtml(d.notes)}</div>` : ''}
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderCurrencyLabels();
+        renderOverview();
+        renderCommitments();
+        renderRemittances();
+        renderDocuments();
+        updateConverterFromLocal();
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.addEventListener('click', (e) => {
+        const jumpBtn = e.target.closest('[data-jump-tab]');
+        if (jumpBtn) {
+          switchTab(jumpBtn.dataset.jumpTab);
+          return;
+        }
+        const quickPayBtn = e.target.closest('[data-quick-pay]');
+        if (quickPayBtn) {
+          const id = quickPayBtn.dataset.quickPay;
+          const item = state.commitments.find(c => c.id === id);
+          if (item) {
+            item.paid = true;
+            saveState();
+            renderAll();
+      renderScannerPages();
+      renderMergeList();
+      renderSavedPdfs();
+            showToast(`Marked "${item.title}" as Paid`);
+          }
+          return;
+        }
+        const toggleComBtn = e.target.closest('[data-toggle-com]');
+        if (toggleComBtn) {
+          const id = toggleComBtn.dataset.toggleCom;
+          const item = state.commitments.find(c => c.id === id);
+          if (item) {
+            item.paid = !item.paid;
+            saveState();
+            renderAll();
+          }
+          return;
+        }
+        const delComBtn = e.target.closest('[data-del-com]');
+        if (delComBtn) {
+          const id = delComBtn.dataset.delCom;
+          state.commitments = state.commitments.filter(c => c.id !== id);
+          saveState();
+          renderAll();
+          showToast('Commitment removed');
+          return;
+        }
+        const delRemBtn = e.target.closest('[data-del-rem]');
+        if (delRemBtn) {
+          const id = delRemBtn.dataset.delRem;
+          state.remittances = state.remittances.filter(r => r.id !== id);
+          saveState();
+          renderAll();
+          showToast('Transfer record removed');
+          return;
+        }
+        const viewDocBtn = e.target.closest('[data-view-doc]');
+        if (viewDocBtn) {
+          const id = viewDocBtn.dataset.viewDoc;
+          const doc = state.documents.find(d => d.id === id);
+          if (doc) {
+            getDocFile(id).then(fileObj => {
+              if (!fileObj || !fileObj.dataUrl) {
+                showToast('Saved scan not found in this browser');
+                return;
+              }
+              document.getElementById('docPreviewTitle').textContent = doc.title;
+              document.getElementById('docPreviewMeta').textContent = `${doc.holder} • Exp: ${doc.expiryDate}`;
+              const dl = document.getElementById('docPreviewDownload');
+              dl.onclick = () => {
+                const a = document.createElement('a');
+                a.href = fileObj.dataUrl;
+                a.download = fileObj.name || (doc.title.replace(/\s+/g, '_') + '.jpg');
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+              };
+              const body = document.getElementById('docPreviewBody');
+              if (fileObj.mime === 'application/pdf') {
+                body.innerHTML = `<iframe src="${fileObj.dataUrl}" class="w-full h-[65vh] rounded-lg border border-slate-200 bg-white"></iframe>`;
+              } else {
+                body.innerHTML = `<img src="${fileObj.dataUrl}" alt="${escapeHtml(doc.title)}" class="max-w-full max-h-[65vh] rounded-lg shadow-sm object-contain" />`;
+              }
+              document.getElementById('docPreviewModal').classList.remove('hidden');
+            });
+          }
+          return;
+        }
+        const delDocBtn = e.target.closest('[data-del-doc]');
+        if (delDocBtn) {
+          const id = delDocBtn.dataset.delDoc;
+          state.documents = state.documents.filter(d => d.id !== id);
+          deleteDocFile(id);
+          saveState();
+          renderAll();
+          showToast('Document removed');
+        }
+      });
+
+      document.getElementById('globalCurrencySelect').addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        document.getElementById('calcOfferedRate').dataset.userEdited = '';
+        document.getElementById('remRate').value = getCurrentRate().toFixed(2);
+        saveState();
+        renderAll();
+        showToast(`Switched local currency to ${state.currency}`);
+      });
+
+      document.getElementById('budgetForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inc = parseFloat(document.getElementById('inputMonthlyIncome').value);
+        const exp = parseFloat(document.getElementById('inputLocalExpense').value);
+        state.monthlyIncome = isNaN(inc) ? 0 : inc;
+        state.localExpense = isNaN(exp) ? 0 : exp;
+        saveState();
+        renderOverview();
+        showToast('Monthly budget updated');
+      });
+
+      document.getElementById('commitmentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('comTitle').value.trim();
+        const category = document.getElementById('comCategory').value;
+        const amountInr = parseFloat(document.getElementById('comAmount').value);
+        const dueDay = parseInt(document.getElementById('comDueDay').value, 10) || 1;
+        if (!title || isNaN(amountInr) || amountInr <= 0) return;
+
+        state.commitments.push({
+          id: 'c_' + Date.now(),
+          title,
+          category,
+          amountInr,
+          dueDay: Math.min(31, Math.max(1, dueDay)),
+          paid: false
+        });
+        saveState();
+        e.target.reset();
+        document.getElementById('comDueDay').value = '5';
+        renderAll();
+        showToast('Commitment added');
+      });
+
+      document.querySelectorAll('.com-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          comFilter = btn.dataset.filter;
+          document.querySelectorAll('.com-filter-btn').forEach(b => {
+            const active = b.dataset.filter === comFilter;
+            b.className = active
+              ? 'com-filter-btn px-3 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-sm'
+              : 'com-filter-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600';
+          });
+          renderCommitments();
+        });
+      });
+
+      document.getElementById('convLocalInput').addEventListener('input', updateConverterFromLocal);
+      document.getElementById('convInrInput').addEventListener('input', updateConverterFromInr);
+      document.getElementById('calcOfferedRate').addEventListener('input', (e) => {
+        e.target.dataset.userEdited = 'true';
+        updateFeeCalculator();
+      });
+      document.getElementById('calcFee').addEventListener('input', updateFeeCalculator);
+
+      document.getElementById('btnFetchLiveRate').addEventListener('click', async () => {
+        if (state.currency === 'INR') {
+          showToast('INR is already the home currency (₹1.00 = ₹1.00)');
+          return;
+        }
+        const btn = document.getElementById('btnFetchLiveRate');
+        btn.disabled = true;
+        btn.textContent = 'Fetching...';
+        try {
+          const res = await fetch(`https://open.er-api.com/v6/latest/${state.currency}`);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data && data.rates && typeof data.rates.INR === 'number') {
+            state.rates[state.currency] = Number(data.rates.INR.toFixed(2));
+            state.rateSource = `Live API updated (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+            document.getElementById('calcOfferedRate').dataset.userEdited = '';
+            document.getElementById('remRate').value = state.rates[state.currency].toFixed(2);
+            saveState();
+            renderAll();
+            showToast(`Updated ${state.currency} rate: ₹${state.rates[state.currency].toFixed(2)}`);
+          } else {
+            throw new Error('Invalid rate payload');
+          }
+        } catch (err) {
+          showToast('Live rate unavailable right now — using reference rate');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Live Rate';
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      });
+
+      document.getElementById('remittanceForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const date = document.getElementById('remDate').value;
+        const provider = document.getElementById('remProvider').value.trim();
+        const localAmount = parseFloat(document.getElementById('remLocalAmt').value);
+        const rate = parseFloat(document.getElementById('remRate').value);
+        const feeLocal = parseFloat(document.getElementById('remFee').value) || 0;
+        const notes = document.getElementById('remNotes').value.trim();
+
+        if (!date || !provider || isNaN(localAmount) || localAmount <= 0 || isNaN(rate) || rate <= 0) return;
+
+        state.remittances.push({
+          id: 'r_' + Date.now(),
+          date,
+          provider,
+          currency: state.currency,
+          localAmount,
+          rate,
+          feeLocal,
+          notes
+        });
+        saveState();
+        e.target.reset();
+        window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('docPreviewModal').classList.add('hidden');
+          document.getElementById('pageEditorModal').classList.add('hidden');
+          document.getElementById('resetModal').classList.add('hidden');
+          stopLiveCam();
+        }
+      });
+
+      document.getElementById('remDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('remRate').value = getCurrentRate().toFixed(2);
+        document.getElementById('remFee').value = '1.50';
+        renderAll();
+        showToast('Transfer logged');
+      });
+
+      document.getElementById('docFile').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        const label = document.getElementById('docFileLabel');
+        if (!file) {
+          pendingScanFile = null;
+          label.textContent = 'Tap to Scan with Camera or Upload File';
+          return;
+        }
+        label.textContent = 'Processing...';
+        try {
+          pendingScanFile = await processSelectedFile(file);
+          label.textContent = `Ready: ${file.name}`;
+        } catch (err) {
+          pendingScanFile = null;
+          e.target.value = '';
+          label.textContent = 'Tap to Scan with Camera or Upload File';
+          showToast(err.message || 'Could not process file');
+        }
+      });
+
+      document.getElementById('btnCloseDocPreview').addEventListener('click', () => {
+        document.getElementById('docPreviewModal').classList.add('hidden');
+        document.getElementById('docPreviewBody').innerHTML = '';
+      });
+
+      document.getElementById('documentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('docTitle').value.trim();
+        const holder = document.getElementById('docHolder').value.trim();
+        const expiryDate = document.getElementById('docExpiry').value;
+        const docNumber = document.getElementById('docNumber').value.trim();
+        const notes = document.getElementById('docNotes').value.trim();
+        if (!title || !holder || !expiryDate) return;
+
+        const id = 'd_' + Date.now();
+        const hasFile = Boolean(pendingScanFile);
+        if (pendingScanFile) {
+          await saveDocFile(id, pendingScanFile);
+        }
+
+        state.documents.push({
+          id,
+          title,
+          holder,
+          expiryDate,
+          docNumber,
+          notes,
+          hasFile
+        });
+        pendingScanFile = null;
+        document.getElementById('docFileLabel').textContent = 'Tap to Scan with Camera or Upload File';
+        saveState();
+        e.target.reset();
+        renderAll();
+        showToast(hasFile ? 'Document & scan saved to vault' : 'Document added to vault');
+      });
+
+      document.querySelectorAll('.doc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          docFilter = btn.dataset.docFilter;
+          document.querySelectorAll('.doc-filter-btn').forEach(b => {
+            const active = b.dataset.docFilter === docFilter;
+            b.className = active
+              ? 'doc-filter-btn px-3 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-sm'
+              : 'doc-filter-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600';
+          });
+          renderDocuments();
+        });
+      });
+
+      // Export / Import / Reset
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `nriscan_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON downloaded');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !Array.isArray(parsed.commitments) || !Array.isArray(parsed.documents)) {
+              throw new Error('Invalid format');
+            }
+            const def = getDefaultState();
+            state = { ...def, ...parsed, rates: { ...def.rates, ...(parsed.rates || {}) } };
+            saveState();
+            renderAll();
+            showToast('Backup imported successfully');
+          } catch (err) {
+            showToast('Invalid JSON backup file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnResetModal').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.remove('hidden');
+      });
+      document.getElementById('btnCancelReset').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.add('hidden');
+      });
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        state = getDefaultState();
+        saveState();
+        document.getElementById('resetModal').classList.add('hidden');
+        document.getElementById('calcOfferedRate').dataset.userEdited = '';
+        renderAll();
+        showToast('Sample data restored');
+      });
+
+      // --- Dedicated PDF Scanner Logic ---
+      let scannedPages = []; // { id, rawDataUrl, processedDataUrl, rotation }
+
+      function applyScanFilter(rawDataUrl, filterMode, rotationDeg, brightness = 0, contrast = 0) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            const rot = ((rotationDeg || 0) % 360 + 360) % 360;
+            const swap = rot === 90 || rot === 270;
+            const maxDim = 1500;
+            const srcW = img.width;
+            const srcH = img.height;
+            const scale = Math.max(srcW, srcH) > maxDim ? maxDim / Math.max(srcW, srcH) : 1;
+            const w = Math.round(srcW * scale);
+            const h = Math.round(srcH * scale);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = swap ? h : w;
+            canvas.height = swap ? w : h;
+            const ctx = canvas.getContext('2d');
+
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate((rot * Math.PI) / 180);
+            ctx.drawImage(img, -w / 2, -h / 2, w, h);
+            ctx.restore();
+
+            if (filterMode !== 'original' || brightness !== 0 || contrast !== 0) {
+              const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              const d = imgData.data;
+              const cVal = contrast + (filterMode === 'magic' ? 28 : 0);
+              const bVal = brightness + (filterMode === 'magic' ? 18 : 0);
+              const factor = (259 * (cVal + 255)) / (255 * (259 - cVal));
+
+              for (let i = 0; i < d.length; i += 4) {
+                let r = d[i], g = d[i + 1], b = d[i + 2];
+                if (filterMode === 'grayscale' || filterMode === 'bw') {
+                  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                  let val = lum;
+                  if (filterMode === 'bw') {
+                    val = lum > 155 ? 255 : (lum < 85 ? 0 : Math.min(255, Math.max(0, (lum - 85) * 3.6)));
+                  }
+                  r = g = b = val;
+                } else if (filterMode === 'magic') {
+                  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                  if (lum > 185) {
+                    r = Math.min(255, r + (255 - r) * 0.72);
+                    g = Math.min(255, g + (255 - g) * 0.72);
+                    b = Math.min(255, b + (255 - b) * 0.72);
+                  }
+                }
+                if (bVal !== 0 || cVal !== 0) {
+                  r = Math.min(255, Math.max(0, factor * (r + bVal - 128) + 128));
+                  g = Math.min(255, Math.max(0, factor * (g + bVal - 128) + 128));
+                  b = Math.min(255, Math.max(0, factor * (b + bVal - 128) + 128));
+                }
+                d[i] = r; d[i + 1] = g; d[i + 2] = b;
+              }
+              ctx.putImageData(imgData, 0, 0);
+            }
+            resolve(canvas.toDataURL('image/jpeg', 0.86));
+          };
+          img.onerror = () => reject(new Error('Image load failed'));
+          img.src = rawDataUrl;
+        });
+      }
+
+      async function reprocessAllScannerPages() {
+        const mode = document.getElementById('scanFilterMode').value;
+        for (let i = 0; i < scannedPages.length; i++) {
+          scannedPages[i].processedDataUrl = await applyScanFilter(
+            scannedPages[i].rawDataUrl,
+            mode,
+            scannedPages[i].rotation
+          );
+          scannedPages[i].thumbDataUrl = await makeThumbnail(scannedPages[i].processedDataUrl);
+        }
+        renderScannerPages();
+      }
+
+      function renderScannerPages() {
+        const grid = document.getElementById('scannerPagesGrid');
+        const countEl = document.getElementById('scannerPageCount');
+        countEl.textContent = `${scannedPages.length} page${scannedPages.length === 1 ? '' : 's'} ready`;
+
+        if (scannedPages.length === 0) {
+          grid.innerHTML = `
+            <div class="sm:col-span-2 py-12 text-center border border-dashed border-slate-200 rounded-xl bg-slate-50">
+              <p class="text-sm font-medium text-slate-600">No pages scanned yet</p>
+              <p class="text-xs text-slate-400 mt-1">Tap "Scan / Add Pages" on the left to capture or upload document photos</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = scannedPages.map((p, idx) => `
+          <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 flex flex-col">
+            <div class="px-3 py-2 bg-white border-b border-slate-200 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-700">Page ${idx + 1}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-scan-edit="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white font-semibold" title="Edit, Crop, Filter, Text & Sign">Edit</button>
+                <button type="button" data-scan-rotate="${escapeHtml(p.id)}" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium" title="Rotate 90°">Rotate</button>
+                <button type="button" data-scan-up="${escapeHtml(p.id)}" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40" title="Move Up">&uarr;</button>
+                <button type="button" data-scan-down="${escapeHtml(p.id)}" ${idx === scannedPages.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40" title="Move Down">&darr;</button>
+                <button type="button" data-scan-del="${escapeHtml(p.id)}" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 font-medium" title="Remove">Delete</button>
+              </div>
+            </div>
+            <div class="p-3 flex items-center justify-center bg-slate-100/70 h-56">
+              <img src="${p.thumbDataUrl || p.processedDataUrl}" loading="lazy" alt="Scanned Page ${idx + 1}" class="max-h-full max-w-full object-contain rounded shadow-sm bg-white" />
+            </div>
+          </div>
+        `).join('');
+      }
+
+      async function buildScannedPdfDoc() {
+        if (scannedPages.length === 0) {
+          showToast('Please scan or add at least 1 page first');
+          return null;
+        }
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF library still loading — please try again');
+          return null;
+        }
+        const { jsPDF } = window.jspdf;
+        const pageSize = document.getElementById('scanPageSize').value || 'a4';
+        const pwd = (document.getElementById('scanPdfPassword').value || '').trim();
+        const pdfOpts = { orientation: 'portrait', unit: 'mm', format: pageSize };
+        if (pwd) {
+          pdfOpts.encryption = {
+            userPassword: pwd,
+            ownerPassword: pwd,
+            userPermissions: ['print', 'copy']
+          };
+        }
+        const pdf = new jsPDF(pdfOpts);
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 8;
+
+        for (let i = 0; i < scannedPages.length; i++) {
+          setScannerProgress(true, `Building PDF page ${i + 1} of ${scannedPages.length}...`, i + 1, scannedPages.length);
+          if (i > 0) pdf.addPage();
+          const dataUrl = scannedPages[i].processedDataUrl;
+          const dims = await new Promise((resolve) => {
+            const im = new Image();
+            im.onload = () => resolve({ w: im.width, h: im.height });
+            im.src = dataUrl;
+          });
+          const maxW = pageW - margin * 2;
+          const maxH = pageH - margin * 2;
+          const ratio = Math.min(maxW / dims.w, maxH / dims.h);
+          const drawW = dims.w * ratio;
+          const drawH = dims.h * ratio;
+          const x = (pageW - drawW) / 2;
+          const y = (pageH - drawH) / 2;
+          pdf.addImage(dataUrl, 'JPEG', x, y, drawW, drawH, undefined, 'FAST');
+          if (i % 3 === 0) await yieldToUi();
+        }
+        setScannerProgress(false, '', 0, 0);
+        return pdf;
+      }
+
+      function yieldToUi() {
+        return new Promise((resolve) => setTimeout(resolve, 0));
+      }
+
+      function setScannerProgress(show, label, done, total) {
+        const wrap = document.getElementById('scannerProgressWrap');
+        if (!wrap) return;
+        if (!show) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        wrap.classList.remove('hidden');
+        const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+        document.getElementById('scannerProgressText').textContent = label;
+        document.getElementById('scannerProgressPct').textContent = pct + '%';
+        document.getElementById('scannerProgressBar').style.width = pct + '%';
+      }
+
+      function makeThumbnail(dataUrl) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxT = 360;
+            const sc = Math.max(img.width, img.height) > maxT ? maxT / Math.max(img.width, img.height) : 1;
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * sc));
+            c.height = Math.max(1, Math.round(img.height * sc));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.7));
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        });
+      }
+
+      function loadAndNormalizeImage(file, batchSize = 1) {
+        return new Promise((resolve, reject) => {
+          const name = (file.name || '').toLowerCase();
+          const type = (file.type || '').toLowerCase();
+          if (type.includes('heic') || type.includes('heif') || /\.(heic|heif)$/i.test(name)) {
+            return reject(new Error('HEIC format not supported — please use JPG/PNG or Camera Scan'));
+          }
+          const objUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxDim = batchSize > 20 ? 1180 : 1500;
+              const quality = batchSize > 20 ? 0.78 : 0.88;
+              const scale = Math.max(img.width, img.height) > maxDim ? maxDim / Math.max(img.width, img.height) : 1;
+              const c = document.createElement('canvas');
+              c.width = Math.max(1, Math.round(img.width * scale));
+              c.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = c.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, c.width, c.height);
+              ctx.drawImage(img, 0, 0, c.width, c.height);
+              const dataUrl = c.toDataURL('image/jpeg', quality);
+              URL.revokeObjectURL(objUrl);
+              resolve(dataUrl);
+            } catch (e) {
+              URL.revokeObjectURL(objUrl);
+              reject(new Error('Image processing failed'));
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objUrl);
+            reject(new Error('Unsupported image format — use JPG or PNG'));
+          };
+          img.src = objUrl;
+        });
+      }
+
+      async function handleScannerFiles(fileList, inputEl) {
+        const files = Array.from(fileList || []);
+        if (files.length === 0) return;
+        const mode = document.getElementById('scanFilterMode').value;
+        const totalBatch = files.length + scannedPages.length;
+        let added = 0;
+        let lastErr = '';
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          setScannerProgress(true, `Processing photo ${i + 1} of ${files.length}...`, i, files.length);
+          const isImg = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name || '');
+          if (!isImg) {
+            lastErr = 'Please select JPG or PNG image files';
+            continue;
+          }
+          try {
+            const rawDataUrl = await loadAndNormalizeImage(file, totalBatch);
+            const baseOriginal = rawDataUrl;
+            const processedDataUrl = await applyScanFilter(rawDataUrl, mode, 0);
+            const thumbDataUrl = await makeThumbnail(processedDataUrl);
+            scannedPages.push({
+              id: 'sp_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
+              rawDataUrl,
+              baseDataUrl: baseOriginal,
+              processedDataUrl,
+              thumbDataUrl,
+              rotation: 0
+            });
+            added++;
+            if (added % 5 === 0) renderScannerPages();
+            await yieldToUi();
+          } catch (err) {
+            lastErr = (err && err.message) ? err.message : 'Could not load image';
+          }
+        }
+        setScannerProgress(false, '', 0, 0);
+        if (inputEl) inputEl.value = '';
+        renderScannerPages();
+        if (added > 0) {
+          showToast(`Added ${added} page${added === 1 ? '' : 's'} to scanner`);
+        } else {
+          showToast(lastErr || 'Please select valid JPG or PNG images');
+        }
+      }
+
+
+      document.getElementById('scannerCameraInput').addEventListener('change', async (e) => {
+        const prevLen = scannedPages.length;
+        await handleScannerFiles(e.target.files, e.target);
+        if (scannedPages.length === prevLen + 1) {
+          await openPageEditor(scannedPages[scannedPages.length - 1].id);
+        }
+      });
+      document.getElementById('scannerFileInput').addEventListener('change', (e) => {
+        handleScannerFiles(e.target.files, e.target);
+      });
+
+      document.getElementById('scanFilterMode').addEventListener('change', () => {
+        if (scannedPages.length > 0) reprocessAllScannerPages();
+      });
+
+      // Live Camera Viewfinder
+      let liveStream = null;
+      function stopLiveCam() {
+        if (liveStream) {
+          liveStream.getTracks().forEach(t => t.stop());
+          liveStream = null;
+        }
+        document.getElementById('liveCamVideo').srcObject = null;
+        document.getElementById('liveCamModal').classList.add('hidden');
+      }
+
+      document.getElementById('btnOpenLiveCam').addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Live camera not supported here — opening Photo Cam');
+          document.getElementById('scannerCameraInput').click();
+          return;
+        }
+        try {
+          liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+          document.getElementById('liveCamVideo').srcObject = liveStream;
+          document.getElementById('liveCamModal').classList.remove('hidden');
+        } catch (err) {
+          showToast('Camera permission blocked — use Photo Cam or Gallery');
+        }
+      });
+
+      document.getElementById('btnCloseLiveCam').addEventListener('click', stopLiveCam);
+
+      document.getElementById('btnCaptureLiveCam').addEventListener('click', async () => {
+        const video = document.getElementById('liveCamVideo');
+        if (!video.videoWidth || !video.videoHeight) return;
+        const c = document.createElement('canvas');
+        c.width = video.videoWidth;
+        c.height = video.videoHeight;
+        c.getContext('2d').drawImage(video, 0, 0);
+        const rawDataUrl = c.toDataURL('image/jpeg', 0.9);
+        const mode = document.getElementById('scanFilterMode').value;
+        const processedDataUrl = await applyScanFilter(rawDataUrl, mode, 0);
+        scannedPages.push({
+          id: 'sp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          rawDataUrl,
+          baseDataUrl: rawDataUrl,
+          processedDataUrl,
+          rotation: 0
+        });
+        const newId = scannedPages[scannedPages.length - 1].id;
+        stopLiveCam();
+        renderScannerPages();
+        await openPageEditor(newId);
+      });
+
+      // Fast Auto Document Edge & Corner Detector
+      function detectDocumentCorners(dataUrl) {
+        return new Promise((resolve) => {
+          const fallback = [
+            { x: 0.04, y: 0.04 },
+            { x: 0.96, y: 0.04 },
+            { x: 0.96, y: 0.96 },
+            { x: 0.04, y: 0.96 }
+          ];
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const target = 180;
+              const sc = target / Math.max(img.width, img.height);
+              const w = Math.max(32, Math.round(img.width * sc));
+              const h = Math.max(32, Math.round(img.height * sc));
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const data = ctx.getImageData(0, 0, w, h).data;
+
+              // Compute border average luminance to distinguish paper from background
+              let borderSum = 0, borderCnt = 0;
+              for (let x = 0; x < w; x++) {
+                for (const y of [1, h - 2]) {
+                  const i = (y * w + x) * 4;
+                  borderSum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                  borderCnt++;
+                }
+              }
+              for (let y = 0; y < h; y++) {
+                for (const x of [1, w - 2]) {
+                  const i = (y * w + x) * 4;
+                  borderSum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                  borderCnt++;
+                }
+              }
+              const borderMean = borderSum / Math.max(1, borderCnt);
+
+              // Build binary mask & filter out isolated watermarks/noise via row/col density
+              const thresh = Math.min(210, Math.max(120, borderMean + 30));
+              const mask = new Uint8Array(w * h);
+              const rowCounts = new Int32Array(h);
+              const colCounts = new Int32Array(w);
+              for (let y = 3; y < h - 3; y++) {
+                for (let x = 3; x < w - 3; x++) {
+                  const i = (y * w + x) * 4;
+                  const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                  const isPaper = borderMean < 165 ? lum > thresh : Math.abs(lum - borderMean) > 32;
+                  if (isPaper) {
+                    mask[y * w + x] = 1;
+                    rowCounts[y]++;
+                    colCounts[x]++;
+                  }
+                }
+              }
+
+              // Require at least 18% of row/col to be paper so small text watermarks are ignored
+              const minRowPx = Math.round(w * 0.18);
+              const minColPx = Math.round(h * 0.18);
+              let tl = null, tr = null, br = null, bl = null;
+              let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
+              let fgCount = 0;
+
+              for (let y = 3; y < h - 3; y++) {
+                if (rowCounts[y] < minRowPx) continue;
+                for (let x = 3; x < w - 3; x++) {
+                  if (!mask[y * w + x] || colCounts[x] < minColPx) continue;
+                  // 3x3 neighborhood density >= 5 to ignore stray specks
+                  let nb = 0;
+                  for (let dy = -1; dy <= 1; dy++) {
+                    for (let dx = -1; dx <= 1; dx++) {
+                      nb += mask[(y + dy) * w + (x + dx)];
+                    }
+                  }
+                  if (nb < 5) continue;
+                  fgCount++;
+                  const sum = x + y;
+                  const diff = x - y;
+                  if (sum < minSum) { minSum = sum; tl = { x: x / w, y: y / h }; }
+                  if (diff > maxDiff) { maxDiff = diff; tr = { x: x / w, y: y / h }; }
+                  if (sum > maxSum) { maxSum = sum; br = { x: x / w, y: y / h }; }
+                  if (diff < minDiff) { minDiff = diff; bl = { x: x / w, y: y / h }; }
+                }
+              }
+
+              const areaRatio = fgCount / (w * h);
+              if (!tl || !tr || !br || !bl || areaRatio < 0.12 || areaRatio > 0.94) {
+                return resolve(fallback);
+              }
+              const boxW = Math.max(tr.x - tl.x, br.x - bl.x);
+              const boxH = Math.max(bl.y - tl.y, br.y - tr.y);
+              if (boxW < 0.28 || boxH < 0.28) {
+                return resolve(fallback);
+              }
+              resolve([tl, tr, br, bl]);
+            } catch (err) {
+              resolve(fallback);
+            }
+          };
+          img.onerror = () => resolve(fallback);
+          img.src = dataUrl;
+        });
+      }
+
+      // Perspective Homography Solver (3x3) for 4-corner Crop
+      function solveHomography(srcPts, dstPts) {
+        const A = [];
+        const b = [];
+        for (let i = 0; i < 4; i++) {
+          const sx = srcPts[i].x, sy = srcPts[i].y;
+          const dx = dstPts[i].x, dy = dstPts[i].y;
+          A.push([dx, dy, 1, 0, 0, 0, -sx * dx, -sx * dy]);
+          b.push(sx);
+          A.push([0, 0, 0, dx, dy, 1, -sy * dx, -sy * dy]);
+          b.push(sy);
+        }
+        const n = 8;
+        for (let i = 0; i < n; i++) {
+          let maxRow = i;
+          for (let k = i + 1; k < n; k++) {
+            if (Math.abs(A[k][i]) > Math.abs(A[maxRow][i])) maxRow = k;
+          }
+          [A[i], A[maxRow]] = [A[maxRow], A[i]];
+          [b[i], b[maxRow]] = [b[maxRow], b[i]];
+          const pivot = A[i][i] || 1e-9;
+          for (let k = i + 1; k < n; k++) {
+            const c = A[k][i] / pivot;
+            for (let j = i; j < n; j++) A[k][j] -= c * A[i][j];
+            b[k] -= c * b[i];
+          }
+        }
+        const h = new Array(8).fill(0);
+        for (let i = n - 1; i >= 0; i--) {
+          let sum = b[i];
+          for (let j = i + 1; j < n; j++) sum -= A[i][j] * h[j];
+          h[i] = sum / (A[i][i] || 1e-9);
+        }
+        return [...h, 1];
+      }
+
+      function warpPerspectiveImage(dataUrl, normCorners) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const sw = img.width, sh = img.height;
+            const srcCanvas = document.createElement('canvas');
+            srcCanvas.width = sw; srcCanvas.height = sh;
+            const sctx = srcCanvas.getContext('2d');
+            sctx.drawImage(img, 0, 0);
+            const srcData = sctx.getImageData(0, 0, sw, sh).data;
+
+            const pts = normCorners.map(p => ({ x: p.x * sw, y: p.y * sh }));
+            const topW = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+            const botW = Math.hypot(pts[2].x - pts[3].x, pts[2].y - pts[3].y);
+            const leftH = Math.hypot(pts[3].x - pts[0].x, pts[3].y - pts[0].y);
+            const rightH = Math.hypot(pts[2].x - pts[1].x, pts[2].y - pts[1].y);
+
+            let outW = Math.max(200, Math.round(Math.max(topW, botW)));
+            let outH = Math.max(200, Math.round(Math.max(leftH, rightH)));
+            const maxOut = 1300;
+            if (Math.max(outW, outH) > maxOut) {
+              const sc = maxOut / Math.max(outW, outH);
+              outW = Math.round(outW * sc);
+              outH = Math.round(outH * sc);
+            }
+
+            const dstPts = [
+              { x: 0, y: 0 },
+              { x: outW - 1, y: 0 },
+              { x: outW - 1, y: outH - 1 },
+              { x: 0, y: outH - 1 }
+            ];
+            const H = solveHomography(pts, dstPts);
+
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = outW; outCanvas.height = outH;
+            const octx = outCanvas.getContext('2d');
+            const outImg = octx.createImageData(outW, outH);
+            const od = outImg.data;
+
+            for (let y = 0; y < outH; y++) {
+              for (let x = 0; x < outW; x++) {
+                const denom = H[6] * x + H[7] * y + 1;
+                const sx = Math.round((H[0] * x + H[1] * y + H[2]) / denom);
+                const sy = Math.round((H[3] * x + H[4] * y + H[5]) / denom);
+                const di = (y * outW + x) * 4;
+                if (sx >= 0 && sx < sw && sy >= 0 && sy < sh) {
+                  const si = (sy * sw + sx) * 4;
+                  od[di] = srcData[si];
+                  od[di + 1] = srcData[si + 1];
+                  od[di + 2] = srcData[si + 2];
+                  od[di + 3] = 255;
+                } else {
+                  od[di] = 255; od[di + 1] = 255; od[di + 2] = 255; od[di + 3] = 255;
+                }
+              }
+            }
+            octx.putImageData(outImg, 0, 0);
+            resolve(outCanvas.toDataURL('image/jpeg', 0.9));
+          };
+          img.src = dataUrl;
+        });
+      }
+
+      // Page Editor State with Undo/Redo & Movable Stamp
+      let edState = {
+        pageId: null,
+        workingBaseUrl: null,
+        previewUrl: null,
+        filter: 'magic',
+        brightness: 0,
+        contrast: 0,
+        corners: [
+          { x: 0.06, y: 0.06 },
+          { x: 0.94, y: 0.06 },
+          { x: 0.94, y: 0.94 },
+          { x: 0.06, y: 0.94 }
+        ],
+        dragIdx: -1,
+        history: [],
+        historyIdx: -1,
+        activeStamp: null, // { type: 'sig'|'text', dataUrl?, text?, color?, x: 0.65, y: 0.78, scale: 0.28, dragging: false }
+        inkColor: '#1d4ed8'
+      };
+
+      function updateUndoRedoBtns() {
+        document.getElementById('btnEdUndo').disabled = edState.historyIdx <= 0;
+        document.getElementById('btnEdRedo').disabled = edState.historyIdx >= edState.history.length - 1;
+      }
+
+      function pushEdHistory(baseUrl) {
+        edState.history = edState.history.slice(0, edState.historyIdx + 1);
+        edState.history.push(baseUrl);
+        edState.historyIdx = edState.history.length - 1;
+        updateUndoRedoBtns();
+      }
+
+      function drawEditorCanvas() {
+        const canvas = document.getElementById('editorCanvas');
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 680;
+          const sc = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * sc);
+          canvas.height = Math.round(img.height * sc);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const pts = edState.corners.map(c => ({ x: c.x * canvas.width, y: c.y * canvas.height }));
+          ctx.strokeStyle = '#0284c7';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.closePath();
+          ctx.stroke();
+
+          if (!edState.activeStamp) {
+            pts.forEach(pt => {
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 9, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#0284c7';
+              ctx.lineWidth = 3;
+              ctx.stroke();
+            });
+          } else {
+            const st = edState.activeStamp;
+            const cx = st.x * canvas.width;
+            const cy = st.y * canvas.height;
+            if (st.type === 'sig' && st.imgEl) {
+              const sw = canvas.width * st.scale;
+              const sh = (st.imgEl.height / Math.max(1, st.imgEl.width)) * sw;
+              ctx.drawImage(st.imgEl, cx - sw / 2, cy - sh / 2, sw, sh);
+              ctx.strokeStyle = '#10b981';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(cx - sw / 2 - 4, cy - sh / 2 - 4, sw + 8, sh + 8);
+            } else if (st.type === 'text') {
+              const fSize = Math.max(14, Math.round(canvas.width * (st.scale * 0.14)));
+              ctx.font = `bold ${fSize}px sans-serif`;
+              ctx.fillStyle = st.color || edState.inkColor;
+              const tw = ctx.measureText(st.text).width;
+              ctx.fillText(st.text, cx - tw / 2, cy + fSize / 3);
+              ctx.strokeStyle = '#10b981';
+              ctx.lineWidth = 1.5;
+              ctx.strokeRect(cx - tw / 2 - 6, cy - fSize * 0.7, tw + 12, fSize * 1.1);
+            }
+          }
+        };
+        img.src = edState.previewUrl;
+      }
+
+      async function refreshEditorPreview() {
+        edState.previewUrl = await applyScanFilter(
+          edState.workingBaseUrl,
+          edState.filter,
+          0,
+          edState.brightness,
+          edState.contrast
+        );
+        drawEditorCanvas();
+      }
+
+      const edCanvas = document.getElementById('editorCanvas');
+      function getCanvasPos(ev) {
+        const rect = edCanvas.getBoundingClientRect();
+        const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        return {
+          x: Math.min(1, Math.max(0, (clientX - rect.left) / rect.width)),
+          y: Math.min(1, Math.max(0, (clientY - rect.top) / rect.height))
+        };
+      }
+
+      function onEdStart(ev) {
+        const pos = getCanvasPos(ev);
+        if (edState.activeStamp) {
+          edState.activeStamp.dragging = true;
+          edState.activeStamp.x = pos.x;
+          edState.activeStamp.y = pos.y;
+          drawEditorCanvas();
+          return;
+        }
+        let best = -1, bestDist = 0.09;
+        edState.corners.forEach((c, idx) => {
+          const d = Math.hypot(c.x - pos.x, c.y - pos.y);
+          if (d < bestDist) { bestDist = d; best = idx; }
+        });
+        edState.dragIdx = best;
+      }
+      function onEdMove(ev) {
+        if (edState.activeStamp && edState.activeStamp.dragging) {
+          ev.preventDefault();
+          const pos = getCanvasPos(ev);
+          edState.activeStamp.x = pos.x;
+          edState.activeStamp.y = pos.y;
+          drawEditorCanvas();
+          return;
+        }
+        if (edState.dragIdx < 0) return;
+        ev.preventDefault();
+        edState.corners[edState.dragIdx] = getCanvasPos(ev);
+        drawEditorCanvas();
+      }
+      function onEdEnd() {
+        edState.dragIdx = -1;
+        if (edState.activeStamp) edState.activeStamp.dragging = false;
+      }
+
+      edCanvas.addEventListener('mousedown', onEdStart);
+      window.addEventListener('mousemove', onEdMove);
+      window.addEventListener('mouseup', onEdEnd);
+      edCanvas.addEventListener('touchstart', onEdStart, { passive: true });
+      edCanvas.addEventListener('touchmove', onEdMove, { passive: false });
+      window.addEventListener('touchend', onEdEnd);
+
+      document.querySelectorAll('.ed-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          edState.filter = btn.dataset.edFilter;
+          refreshEditorPreview();
+        });
+      });
+      document.getElementById('edBrightness').addEventListener('input', (e) => {
+        edState.brightness = parseInt(e.target.value, 10) || 0;
+        document.getElementById('edBrightVal').textContent = edState.brightness;
+        refreshEditorPreview();
+      });
+      document.getElementById('edContrast').addEventListener('input', (e) => {
+        edState.contrast = parseInt(e.target.value, 10) || 0;
+        document.getElementById('edContrastVal').textContent = edState.contrast;
+        refreshEditorPreview();
+      });
+
+      document.getElementById('btnApplyPerspectiveCrop').addEventListener('click', async () => {
+        edState.workingBaseUrl = await warpPerspectiveImage(edState.workingBaseUrl, edState.corners);
+        pushEdHistory(edState.workingBaseUrl);
+        edState.corners = [
+          { x: 0.02, y: 0.02 },
+          { x: 0.98, y: 0.02 },
+          { x: 0.98, y: 0.98 },
+          { x: 0.02, y: 0.98 }
+        ];
+        await refreshEditorPreview();
+        showToast('Cropped & straightened!');
+      });
+
+      document.getElementById('btnEdUndo').addEventListener('click', async () => {
+        if (edState.historyIdx <= 0) return;
+        edState.historyIdx--;
+        edState.workingBaseUrl = edState.history[edState.historyIdx];
+        updateUndoRedoBtns();
+        await refreshEditorPreview();
+      });
+
+      document.getElementById('btnEdRedo').addEventListener('click', async () => {
+        if (edState.historyIdx >= edState.history.length - 1) return;
+        edState.historyIdx++;
+        edState.workingBaseUrl = edState.history[edState.historyIdx];
+        updateUndoRedoBtns();
+        await refreshEditorPreview();
+      });
+
+      document.getElementById('btnAutoDetectEdges').addEventListener('click', async () => {
+        edState.corners = await detectDocumentCorners(edState.workingBaseUrl);
+        drawEditorCanvas();
+        showToast('Document corners auto-detected!');
+      });
+
+      document.getElementById('btnResetCrop').addEventListener('click', async () => {
+        const page = scannedPages.find(p => p.id === edState.pageId);
+        if (!page) return;
+        edState.workingBaseUrl = page.baseDataUrl || page.rawDataUrl;
+        edState.brightness = 0; edState.contrast = 0;
+        document.getElementById('edBrightness').value = '0';
+        document.getElementById('edContrast').value = '0';
+        document.getElementById('edBrightVal').textContent = '0';
+        document.getElementById('edContrastVal').textContent = '0';
+        edState.corners = [
+          { x: 0.06, y: 0.06 },
+          { x: 0.94, y: 0.06 },
+          { x: 0.94, y: 0.94 },
+          { x: 0.06, y: 0.94 }
+        ];
+        await refreshEditorPreview();
+      });
+
+      // Signature Pad
+      const sigCanvas = document.getElementById('sigPadCanvas');
+      const sigCtx = sigCanvas.getContext('2d');
+      let sigDrawing = false;
+      let sigHasInk = false;
+
+      function getSigPos(ev) {
+        const r = sigCanvas.getBoundingClientRect();
+        const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        return { x: ((cx - r.left) / r.width) * sigCanvas.width, y: ((cy - r.top) / r.height) * sigCanvas.height };
+      }
+      sigCanvas.addEventListener('mousedown', (ev) => {
+        sigDrawing = true; sigHasInk = true;
+        const p = getSigPos(ev);
+        sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y);
+      });
+      sigCanvas.addEventListener('mousemove', (ev) => {
+        if (!sigDrawing) return;
+        const p = getSigPos(ev);
+        sigCtx.lineWidth = 2.8; sigCtx.lineCap = 'round'; sigCtx.strokeStyle = edState.inkColor;
+        sigCtx.lineTo(p.x, p.y); sigCtx.stroke();
+      });
+      window.addEventListener('mouseup', () => { sigDrawing = false; });
+      sigCanvas.addEventListener('touchstart', (ev) => {
+        sigDrawing = true; sigHasInk = true;
+        const p = getSigPos(ev);
+        sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y);
+      }, { passive: true });
+      sigCanvas.addEventListener('touchmove', (ev) => {
+        if (!sigDrawing) return;
+        ev.preventDefault();
+        const p = getSigPos(ev);
+        sigCtx.lineWidth = 2.8; sigCtx.lineCap = 'round'; sigCtx.strokeStyle = edState.inkColor;
+        sigCtx.lineTo(p.x, p.y); sigCtx.stroke();
+      }, { passive: false });
+
+      document.getElementById('btnClearSigPad').addEventListener('click', () => {
+        sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+        sigHasInk = false;
+      });
+
+      document.querySelectorAll('[data-ink-color]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          edState.inkColor = btn.dataset.inkColor;
+          document.getElementById('edInkColor').value = edState.inkColor;
+          showToast('Ink color updated');
+        });
+      });
+      document.getElementById('edInkColor').addEventListener('input', (e) => {
+        edState.inkColor = e.target.value;
+      });
+
+      document.getElementById('btnStampSignature').addEventListener('click', () => {
+        if (!sigHasInk) {
+          showToast('Draw your signature in the box first');
+          return;
+        }
+        const sigDataUrl = sigCanvas.toDataURL('image/png');
+        const sigImg = new Image();
+        sigImg.onload = () => {
+          edState.activeStamp = {
+            type: 'sig',
+            imgEl: sigImg,
+            x: 0.72,
+            y: 0.82,
+            scale: (parseInt(document.getElementById('stampSizeRange').value, 10) || 28) / 100,
+            dragging: false
+          };
+          document.getElementById('stampAdjustBar').classList.remove('hidden');
+          drawEditorCanvas();
+          showToast('Drag signature on the page & tap Apply');
+        };
+        sigImg.src = sigDataUrl;
+      });
+
+      document.getElementById('btnStampText').addEventListener('click', () => {
+        const txt = (document.getElementById('edStampText').value || '').trim();
+        if (!txt) {
+          showToast('Type some text first');
+          return;
+        }
+        edState.activeStamp = {
+          type: 'text',
+          text: txt,
+          color: edState.inkColor,
+          x: 0.5,
+          y: 0.86,
+          scale: (parseInt(document.getElementById('stampSizeRange').value, 10) || 28) / 100,
+          dragging: false
+        };
+        document.getElementById('stampAdjustBar').classList.remove('hidden');
+        drawEditorCanvas();
+        showToast('Drag text on the page & tap Apply');
+      });
+
+      document.getElementById('stampSizeRange').addEventListener('input', (e) => {
+        if (!edState.activeStamp) return;
+        edState.activeStamp.scale = (parseInt(e.target.value, 10) || 28) / 100;
+        drawEditorCanvas();
+      });
+
+      document.getElementById('btnCancelActiveStamp').addEventListener('click', () => {
+        edState.activeStamp = null;
+        document.getElementById('stampAdjustBar').classList.add('hidden');
+        drawEditorCanvas();
+      });
+
+      document.getElementById('btnApplyActiveStamp').addEventListener('click', () => {
+        const st = edState.activeStamp;
+        if (!st) return;
+        const img = new Image();
+        img.onload = async () => {
+          const c = document.createElement('canvas');
+          c.width = img.width; c.height = img.height;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          const cx = st.x * c.width;
+          const cy = st.y * c.height;
+          if (st.type === 'sig' && st.imgEl) {
+            const sw = c.width * st.scale;
+            const sh = (st.imgEl.height / Math.max(1, st.imgEl.width)) * sw;
+            ctx.drawImage(st.imgEl, cx - sw / 2, cy - sh / 2, sw, sh);
+          } else if (st.type === 'text') {
+            const fSize = Math.max(16, Math.round(c.width * (st.scale * 0.14)));
+            ctx.font = `bold ${fSize}px sans-serif`;
+            ctx.fillStyle = st.color || edState.inkColor;
+            const tw = ctx.measureText(st.text).width;
+            ctx.fillText(st.text, cx - tw / 2, cy + fSize / 3);
+            document.getElementById('edStampText').value = '';
+          }
+          edState.workingBaseUrl = c.toDataURL('image/jpeg', 0.9);
+          pushEdHistory(edState.workingBaseUrl);
+          edState.activeStamp = null;
+          document.getElementById('stampAdjustBar').classList.add('hidden');
+          await refreshEditorPreview();
+          showToast('Applied! (Use Undo if needed)');
+        };
+        img.src = edState.workingBaseUrl;
+      });
+
+      document.getElementById('btnEditorCancel').addEventListener('click', () => {
+        document.getElementById('pageEditorModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnEditorSave').addEventListener('click', async () => {
+        const page = scannedPages.find(p => p.id === edState.pageId);
+        if (page) {
+          page.rawDataUrl = edState.workingBaseUrl;
+          page.processedDataUrl = edState.previewUrl;
+          page.thumbDataUrl = await makeThumbnail(edState.previewUrl);
+          page.rotation = 0;
+          renderScannerPages();
+          showToast('Page updated!');
+        }
+        document.getElementById('pageEditorModal').classList.add('hidden');
+      });
+
+      async function openPageEditor(pageId) {
+        const page = scannedPages.find(p => p.id === pageId);
+        if (!page) return;
+        edState.pageId = page.id;
+        edState.workingBaseUrl = page.rawDataUrl;
+        edState.activeStamp = null;
+        document.getElementById('stampAdjustBar').classList.add('hidden');
+        edState.history = [];
+        edState.historyIdx = -1;
+        pushEdHistory(page.rawDataUrl);
+        edState.filter = document.getElementById('scanFilterMode').value || 'magic';
+        edState.brightness = 0; edState.contrast = 0;
+        document.getElementById('edBrightness').value = '0';
+        document.getElementById('edContrast').value = '0';
+        document.getElementById('edBrightVal').textContent = '0';
+        document.getElementById('edContrastVal').textContent = '0';
+        edState.corners = await detectDocumentCorners(edState.workingBaseUrl);
+        await refreshEditorPreview();
+        document.getElementById('pageEditorModal').classList.remove('hidden');
+      }
+
+      document.getElementById('scannerPagesGrid').addEventListener('click', async (e) => {
+        const editBtn = e.target.closest('[data-scan-edit]');
+        if (editBtn) {
+          await openPageEditor(editBtn.dataset.scanEdit);
+          return;
+        }
+        const rotBtn = e.target.closest('[data-scan-rotate]');
+        if (rotBtn) {
+          const item = scannedPages.find(p => p.id === rotBtn.dataset.scanRotate);
+          if (item) {
+            item.rotation = (item.rotation + 90) % 360;
+            const mode = document.getElementById('scanFilterMode').value;
+            item.processedDataUrl = await applyScanFilter(item.rawDataUrl, mode, item.rotation);
+            renderScannerPages();
+          }
+          return;
+        }
+        const upBtn = e.target.closest('[data-scan-up]');
+        if (upBtn) {
+          const idx = scannedPages.findIndex(p => p.id === upBtn.dataset.scanUp);
+          if (idx > 0) {
+            [scannedPages[idx - 1], scannedPages[idx]] = [scannedPages[idx], scannedPages[idx - 1]];
+            renderScannerPages();
+          }
+          return;
+        }
+        const downBtn = e.target.closest('[data-scan-down]');
+        if (downBtn) {
+          const idx = scannedPages.findIndex(p => p.id === downBtn.dataset.scanDown);
+          if (idx >= 0 && idx < scannedPages.length - 1) {
+            [scannedPages[idx], scannedPages[idx + 1]] = [scannedPages[idx + 1], scannedPages[idx]];
+            renderScannerPages();
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-scan-del]');
+        if (delBtn) {
+          scannedPages = scannedPages.filter(p => p.id !== delBtn.dataset.scanDel);
+          renderScannerPages();
+        }
+      });
+
+      document.getElementById('btnClearScannerPages').addEventListener('click', () => {
+        scannedPages = [];
+        renderScannerPages();
+        showToast('Scanner queue cleared');
+      });
+
+      async function savePdfToHistory(fileName, kind, pageCount, dataUrl) {
+        const id = 'pdf_' + Date.now();
+        await saveDocFile(id, { name: fileName, mime: 'application/pdf', dataUrl });
+        if (!Array.isArray(state.savedPdfs)) state.savedPdfs = [];
+        state.savedPdfs.unshift({
+          id,
+          name: fileName,
+          kind,
+          pageCount,
+          createdAt: new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })
+        });
+        if (state.savedPdfs.length > 25) {
+          const removed = state.savedPdfs.pop();
+          if (removed) deleteDocFile(removed.id);
+        }
+        saveState();
+        renderSavedPdfs();
+      }
+
+      function renderSavedPdfs() {
+        const listEl = document.getElementById('savedPdfsList');
+        const countEl = document.getElementById('savedPdfsCount');
+        const items = Array.isArray(state.savedPdfs) ? state.savedPdfs : [];
+        countEl.textContent = `${items.length} file${items.length === 1 ? '' : 's'}`;
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="py-4 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl bg-slate-50">No PDFs created yet. Scanned and merged PDFs will appear here and save to your Downloads folder.</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map(item => `
+          <div class="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escapeHtml(item.name)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(item.kind)} • ${item.pageCount} page${item.pageCount === 1 ? '' : 's'} • ${escapeHtml(item.createdAt)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-pdf-edit="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Edit</button>
+              <button type="button" data-pdf-preview="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100">Preview</button>
+              <button type="button" data-pdf-dl="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100">Download</button>
+              <button type="button" data-pdf-del="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-medium hover:bg-rose-100">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      async function loadPdfIntoScannerEditor(pdfSource, docTitle) {
+        if (!window.pdfjsLib) {
+          showToast('PDF editor library still loading — try again');
+          return;
+        }
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        showToast('Loading PDF pages into editor...');
+        try {
+          const loadingTask = window.pdfjsLib.getDocument(pdfSource);
+          const pdfDoc = await loadingTask.promise;
+          const newPages = [];
+          const mode = document.getElementById('scanFilterMode').value || 'original';
+          for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+            const page = await pdfDoc.getPage(pageNum);
+            const viewport = page.getViewport({ scale: 1.8 });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d');
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            const rawDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            const processedDataUrl = await applyScanFilter(rawDataUrl, mode, 0);
+            newPages.push({
+              id: 'sp_' + Date.now() + '_' + pageNum + '_' + Math.random().toString(36).slice(2, 5),
+              rawDataUrl,
+              baseDataUrl: rawDataUrl,
+              processedDataUrl,
+              rotation: 0
+            });
+          }
+          scannedPages = newPages;
+          if (docTitle) {
+            document.getElementById('scanPdfName').value = docTitle.replace(/\.pdf$/i, '');
+          }
+          renderScannerPages();
+          document.getElementById('scannerPagesGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast(`Loaded ${newPages.length} page${newPages.length === 1 ? '' : 's'} — tap Edit on any page!`);
+        } catch (err) {
+          showToast('Could not open PDF for editing (may be password locked)');
+        }
+      }
+
+      document.getElementById('savedPdfsList').addEventListener('click', async (e) => {
+        const editBtn = e.target.closest('[data-pdf-edit]');
+        if (editBtn) {
+          const id = editBtn.dataset.pdfEdit;
+          const item = (state.savedPdfs || []).find(x => x.id === id);
+          const fileObj = await getDocFile(id);
+          if (!item || !fileObj || !fileObj.dataUrl) {
+            showToast('PDF file not found in browser storage');
+            return;
+          }
+          await loadPdfIntoScannerEditor(fileObj.dataUrl, item.name);
+          return;
+        }
+        const prevBtn = e.target.closest('[data-pdf-preview]');
+        if (prevBtn) {
+          const id = prevBtn.dataset.pdfPreview;
+          const item = (state.savedPdfs || []).find(x => x.id === id);
+          const fileObj = await getDocFile(id);
+          if (!item || !fileObj || !fileObj.dataUrl) {
+            showToast('PDF file not found in browser storage');
+            return;
+          }
+          document.getElementById('docPreviewTitle').textContent = item.name;
+          document.getElementById('docPreviewMeta').textContent = `${item.kind} • ${item.pageCount} pages • ${item.createdAt}`;
+          const dl = document.getElementById('docPreviewDownload');
+          dl.onclick = () => {
+            const a = document.createElement('a');
+            a.href = fileObj.dataUrl;
+            a.download = item.name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          };
+          document.getElementById('docPreviewBody').innerHTML = `<iframe src="${fileObj.dataUrl}" class="w-full h-[65vh] rounded-lg border border-slate-200 bg-white"></iframe>`;
+          document.getElementById('docPreviewModal').classList.remove('hidden');
+          return;
+        }
+        const dlBtn = e.target.closest('[data-pdf-dl]');
+        if (dlBtn) {
+          const id = dlBtn.dataset.pdfDl;
+          const item = (state.savedPdfs || []).find(x => x.id === id);
+          const fileObj = await getDocFile(id);
+          if (!item || !fileObj || !fileObj.dataUrl) {
+            showToast('PDF file not found in browser storage');
+            return;
+          }
+          const a = document.createElement('a');
+          a.href = fileObj.dataUrl;
+          a.download = item.name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Downloaded to your device!');
+          return;
+        }
+        const delBtn = e.target.closest('[data-pdf-del]');
+        if (delBtn) {
+          const id = delBtn.dataset.pdfDel;
+          state.savedPdfs = (state.savedPdfs || []).filter(x => x.id !== id);
+          deleteDocFile(id);
+          saveState();
+          renderSavedPdfs();
+          showToast('Removed from Saved PDFs');
+        }
+      });
+
+      document.getElementById('btnDownloadScannedPdf').addEventListener('click', async () => {
+        const pdf = await buildScannedPdfDoc();
+        if (!pdf) return;
+        const rawName = (document.getElementById('scanPdfName').value || 'Scanned_Document').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+        const fileName = `${rawName || 'Scanned_Document'}.pdf`;
+        pdf.save(fileName);
+        const pdfDataUrl = pdf.output('datauristring');
+        await savePdfToHistory(fileName, 'Scanned PDF', scannedPages.length, pdfDataUrl);
+        showToast(`Saved "${fileName}" to Downloads & Saved PDFs!`);
+      });
+
+      document.getElementById('btnSaveScanToVault').addEventListener('click', async () => {
+        const pdf = await buildScannedPdfDoc();
+        if (!pdf) return;
+        const rawTitle = (document.getElementById('scanPdfName').value || 'Scanned Document').trim();
+        const pdfDataUrl = pdf.output('datauristring');
+        const id = 'd_' + Date.now();
+        await saveDocFile(id, {
+          name: rawTitle.replace(/[^a-zA-Z0-9_-]+/g, '_') + '.pdf',
+          mime: 'application/pdf',
+          dataUrl: pdfDataUrl
+        });
+        const nextYear = new Date();
+        nextYear.setFullYear(nextYear.getFullYear() + 1);
+        state.documents.push({
+          id,
+          title: rawTitle,
+          holder: 'Self',
+          expiryDate: nextYear.toISOString().slice(0, 10),
+          docNumber: `${scannedPages.length}p PDF`,
+          notes: 'Created with PDF Scanner',
+          hasFile: true
+        });
+        saveState();
+        renderAll();
+        showToast('PDF saved to Document Vault!');
+      });
+
+      // Password Show/Hide Toggle
+      document.getElementById('btnTogglePdfPwd').addEventListener('click', () => {
+        const inp = document.getElementById('scanPdfPassword');
+        const btn = document.getElementById('btnTogglePdfPwd');
+        if (inp.type === 'password') {
+          inp.type = 'text';
+          btn.textContent = 'Hide';
+        } else {
+          inp.type = 'password';
+          btn.textContent = 'Show';
+        }
+      });
+
+      // --- Merge Multiple PDFs Logic ---
+      let mergeQueue = []; // { id, name, pageCount, bytes }
+
+      function renderMergeList() {
+        const listEl = document.getElementById('mergePdfList');
+        if (mergeQueue.length === 0) {
+          listEl.innerHTML = `<div class="py-4 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl bg-slate-50">No PDFs added yet. Click "Add PDF Files" to select 2 or more PDFs.</div>`;
+          return;
+        }
+        listEl.innerHTML = mergeQueue.map((item, idx) => `
+          <div class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-medium text-slate-900 truncate">${idx + 1}. ${escapeHtml(item.name)}</div>
+              <div class="text-xs text-slate-500">${item.pageCount} page${item.pageCount === 1 ? '' : 's'}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-merge-edit="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Edit</button>
+              <button type="button" data-merge-up="${escapeHtml(item.id)}" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded bg-white border border-slate-200 text-xs text-slate-700 disabled:opacity-40">&uarr;</button>
+              <button type="button" data-merge-down="${escapeHtml(item.id)}" ${idx === mergeQueue.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded bg-white border border-slate-200 text-xs text-slate-700 disabled:opacity-40">&darr;</button>
+              <button type="button" data-merge-del="${escapeHtml(item.id)}" class="px-2 py-1 rounded bg-rose-50 text-xs font-medium text-rose-600 hover:bg-rose-100">Remove</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('mergePdfInput').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (files.length === 0) return;
+        if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+          showToast('PDF Merge library still loading — try again');
+          return;
+        }
+        let added = 0;
+        for (const file of files) {
+          try {
+            const buf = await file.arrayBuffer();
+            const doc = await window.PDFLib.PDFDocument.load(buf);
+            mergeQueue.push({
+              id: 'mp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              name: file.name,
+              pageCount: doc.getPageCount(),
+              bytes: buf
+            });
+            added++;
+          } catch (err) {
+            showToast(`Could not read "${file.name}" (may be encrypted)`);
+          }
+        }
+        e.target.value = '';
+        renderMergeList();
+        if (added > 0) showToast(`Added ${added} PDF${added === 1 ? '' : 's'} to merge queue`);
+      });
+
+      document.getElementById('mergePdfList').addEventListener('click', async (e) => {
+        const editM = e.target.closest('[data-merge-edit]');
+        if (editM) {
+          const item = mergeQueue.find(x => x.id === editM.dataset.mergeEdit);
+          if (item && item.bytes) {
+            await loadPdfIntoScannerEditor({ data: new Uint8Array(item.bytes) }, item.name);
+          }
+          return;
+        }
+        const up = e.target.closest('[data-merge-up]');
+        if (up) {
+          const i = mergeQueue.findIndex(x => x.id === up.dataset.mergeUp);
+          if (i > 0) {
+            [mergeQueue[i - 1], mergeQueue[i]] = [mergeQueue[i], mergeQueue[i - 1]];
+            renderMergeList();
+          }
+          return;
+        }
+        const dn = e.target.closest('[data-merge-down]');
+        if (dn) {
+          const i = mergeQueue.findIndex(x => x.id === dn.dataset.mergeDown);
+          if (i >= 0 && i < mergeQueue.length - 1) {
+            [mergeQueue[i], mergeQueue[i + 1]] = [mergeQueue[i + 1], mergeQueue[i]];
+            renderMergeList();
+          }
+          return;
+        }
+        const del = e.target.closest('[data-merge-del]');
+        if (del) {
+          mergeQueue = mergeQueue.filter(x => x.id !== del.dataset.mergeDel);
+          renderMergeList();
+        }
+      });
+
+      document.getElementById('btnClearMergePdfs').addEventListener('click', () => {
+        mergeQueue = [];
+        renderMergeList();
+      });
+
+      document.getElementById('btnMergeDownload').addEventListener('click', async () => {
+        if (mergeQueue.length < 2) {
+          showToast('Please add at least 2 PDF files to merge');
+          return;
+        }
+        if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+          showToast('PDF Merge library still loading — try again');
+          return;
+        }
+        try {
+          const merged = await window.PDFLib.PDFDocument.create();
+          for (const item of mergeQueue) {
+            const srcDoc = await window.PDFLib.PDFDocument.load(item.bytes);
+            const copied = await merged.copyPages(srcDoc, srcDoc.getPageIndices());
+            copied.forEach(p => merged.addPage(p));
+          }
+          const outBytes = await merged.save();
+          const blob = new Blob([outBytes], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const rawName = (document.getElementById('mergePdfName').value || 'Merged_Document').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+          const fileName = `${rawName || 'Merged_Document'}.pdf`;
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+
+          const totalMergedPages = mergeQueue.reduce((acc, m) => acc + (m.pageCount || 0), 0);
+          const mergedDataUrl = await new Promise((resolve) => {
+            const rd = new FileReader();
+            rd.onload = () => resolve(rd.result);
+            rd.readAsDataURL(blob);
+          });
+          await savePdfToHistory(fileName, 'Merged PDF', totalMergedPages, mergedDataUrl);
+          showToast(`Saved "${fileName}" to Downloads & Saved PDFs!`);
+        } catch (err) {
+          showToast('Failed to merge PDFs');
+        }
+      });
+
+      // Init defaults
+      document.getElementById('remDate').value = new Date().toISOString().slice(0, 10);
+      renderAll();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
